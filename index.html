@@ -334,7 +334,6 @@
             </div>
         </div>
     </header>
-
     <!-- ================= SECTION 1 : ACCUEIL ================= -->
     <div id="sec-accueil" class="site-section active-section">
         <section class="hero">
@@ -396,7 +395,6 @@
             </div>
         </div>
     </div>
-
     <div class="container">
         <!-- ================= SECTION 2 : À PROPOS ET PROGRAMMES (Isolé) ================= -->
         <div id="sec-apropos" class="site-section">
@@ -431,7 +429,6 @@
                 </div>
             </div>
         </div>
-
         <!-- ================= SECTION 3 : ADMISSION / FICHE D'INSCRIPTION (Isolé) ================= -->
         <div id="sec-inscription" class="site-section">
             <div class="panel-section" style="margin-top: 0;">
@@ -488,7 +485,6 @@
                 </form>
             </div>
         </div>
-
         <!-- ================= SECTION 4 : ESPACE ÉTUDIANT (Isolé) ================= -->
         <div id="sec-espace-etudiant" class="site-section">
             <div class="panel-section" style="margin-top: 0;">
@@ -496,12 +492,11 @@
                 
                 <div id="etudiantLoginBox" style="max-width: 450px; margin: 20px auto; padding: 30px; background: white; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
                     <h3 style="color: #004080; margin-top: 0;">Connexion à votre Campus Virtuel</h3>
-                    <p style="color: #666; font-size: 14px;">Entrez votre matricule officiel :</p>
+                    <p style="color: #666; font-size: 14px;">Entrez votre matricule officiel (étudiant actuel ou ancien étudiant) :</p>
                     <input type="text" id="etudiantIdInput" placeholder="Ex: hepp-2026-001 ou email@example.com" style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; box-sizing: border-box;">
                     <button onclick="verifierAccesEtudiant()" style="width: 100%; padding: 12px; background: #004080; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold;">Accéder à mon espace</button>
-                    <p id="erreurLoginEtudiant" style="color: red; margin-top: 12px; display: none; font-size: 14px;">Identifiant introuvable dans le registre des étudiants admis.</p>
+                    <p id="erreurLoginEtudiant" style="color: red; margin-top: 12px; display: none; font-size: 14px;">Identifiant introuvable dans le registre des étudiants et anciens étudiants.</p>
                 </div>
-
                 <div id="etudiantDashboard" style="display: none; gap: 20px; margin-top: 20px; flex-wrap: wrap; flex-direction: column;">
                     <div style="background: white; padding: 15px 25px; border-radius: 8px; border: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
                         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -510,6 +505,7 @@
                             <button onclick="afficherOngletEtudiant('finances')" style="padding: 8px 14px; background: #f8f9fa; color: #004080; border: 1px solid #004080; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;">💰 Finances</button>
                             <button onclick="chargerBibliothequeEtudiant()" style="padding: 8px 14px; background: #f8f9fa; color: #004080; border: 1px solid #004080; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;">📑 Bibliothèque</button>
                             <button onclick="chargerCertificatsEtudiant()" style="padding: 8px 14px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;">🎓 Diplômes & Certificats</button>
+                            <button onclick="chargerBoiteLettresEtudiant()" style="padding: 8px 14px; background: #ffc107; color: #1B365D; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">✉️ Boîte aux lettres <span id="badgeNonLusLettres" style="display:none; background:#dc3545; color:white; padding:1px 6px; border-radius:10px; font-size:11px; margin-left:4px;">0</span></button>
                         </div>
                         <button onclick="deconnexionEtudiant()" style="padding: 8px 14px; background: #dc3545; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;">Se déconnecter</button>
                     </div>
@@ -540,7 +536,7 @@
                                         <div style="width: 78px; height: 98px; border-radius: 6px; border: 2.5px solid #1B365D; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.15); background: #eee;">
                                             <img id="badgePhoto" crossorigin="anonymous" src="https://via.placeholder.com/110" alt="Photo Étudiant" style="width: 100%; height: 100%; object-fit: cover;">
                                         </div>
-                                        <span style="font-size: 6.5px; color: #28a745; font-weight: 800; background: #e8f5e9; padding: 2px 5px; border-radius: 3px; border: 1px solid #c8e6c9;">● ADMIS(E)</span>
+                                        <span id="badgeStatutLabel" style="font-size: 6.5px; color: #28a745; font-weight: 800; background: #e8f5e9; padding: 2px 5px; border-radius: 3px; border: 1px solid #c8e6c9;">● ADMIS(E)</span>
                                     </div>
                                     <div style="display: flex; flex-direction: column; justify-content: center; flex-grow: 1; overflow: hidden;">
                                         <h3 id="badgeNom" style="margin: 0 0 6px 0; color: #1B365D; font-size: 12.5px; font-weight: 700; text-transform: uppercase; text-align: center; overflow: hidden; word-break: break-word; font-family: 'Montserrat', sans-serif; background: rgba(27,54,93,0.06); padding: 4px 6px; border-radius: 4px; border-bottom: 2px solid #ffc107; line-height: 1.2;">Nom Prénom</h3>
@@ -605,11 +601,21 @@
                             <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Téléchargez directement vos diplômes et certificats officiels au format PDF dès leur validation par l'administration.</p>
                             <div id="listeCertificatsEtudiant" style="display: grid; grid-template-columns: 1fr; gap: 15px;"></div>
                         </div>
+                        <!-- ONGLET BOÎTE AUX LETTRES -->
+                        <div id="onglet-boite-lettres" class="etudiant-onglet" style="display: none;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+                                <h3 style="color: #004080; margin: 0;">✉️ Ma Boîte aux Lettres</h3>
+                                <button onclick="chargerBoiteLettresEtudiant()" class="btn-sm" style="background: #004080;">🔄 Actualiser</button>
+                            </div>
+                            <p style="color: #666; font-size: 13.5px; margin-bottom: 18px;">Consultez les messages officiels et notifications adressés directement à votre compte par l'administration de la HEPP.</p>
+                            <div id="listeMessagesEtudiant" style="display: flex; flex-direction: column; gap: 12px;">
+                                <p style="color: #666; font-style: italic;">Chargement de vos messages...</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-
         <!-- ================= SECTION 5 : ADMINISTRATION (Isolé) ================= -->
         <div id="sec-administration" class="site-section">
             <div class="panel-section" style="margin-top: 0;">
@@ -621,11 +627,41 @@
                     <button onclick="verifierAdmin()" style="width: 100%; padding: 10px; background: #004080; color: white; border: none; border-radius: 4px; cursor: pointer;">Se connecter</button>
                     <p id="erreurLogin" style="color: red; margin-top: 10px; display: none;">Mot de passe incorrect.</p>
                 </div>
-
                 <div id="adminDashboard" style="display: none;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                         <h3 style="color: #28a745;">Bienvenue, Administrateur (Mode Cloud Synchro)</h3>
                         <button onclick="deconnexionAdmin()" style="padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer;">Se déconnecter</button>
+                    </div>
+                    <!-- BOÎTE AUX LETTRES DIRECTE AUX ÉTUDIANTS -->
+                    <div style="background: white; padding: 20px; border-radius: 6px; border: 2px solid #004080; margin-bottom: 20px;">
+                        <h4 style="color: #004080; margin-top: 0;">✉️ Boîte aux Lettres — Envoyer un Message Direct à un Étudiant</h4>
+                        <p style="font-size: 13px; color: #666;">Adressez un message ciblé directement dans la boîte aux lettres d'un étudiant actuel ou d'un ancien étudiant.</p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <select id="selectDestinataireMessage" onchange="synchroniserMatriculeDestinataire()" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: white; box-sizing: border-box;">
+                                <option value="">-- Sélectionner un étudiant ou ancien étudiant --</option>
+                            </select>
+                            <input type="text" id="destinataireMatriculeMessage" placeholder="Matricule du destinataire (ex: hepp-2026-001)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <input type="text" id="objetMessageEtudiant" placeholder="Objet du message (ex: Convocation, Rappel administratif, Information...)" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                        </div>
+                        <div style="margin-bottom: 12px;">
+                            <textarea id="corpsMessageEtudiant" placeholder="Rédigez votre message à l'intention de l'étudiant..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; height: 75px; font-family: 'Poppins', sans-serif; box-sizing: border-box;"></textarea>
+                        </div>
+                        <button onclick="envoyerMessageDirectEtudiant()" style="padding: 10px 20px; background: #004080; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">📨 Envoyer dans la boîte aux lettres</button>
+                        <div style="margin-top: 15px; overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                                <thead>
+                                    <tr style="background: #f1f1f1; text-align: left;">
+                                        <th style="padding: 8px; border: 1px solid #ddd;">Destinataire (Matricule)</th>
+                                        <th style="padding: 8px; border: 1px solid #ddd;">Objet & Message</th>
+                                        <th style="padding: 8px; border: 1px solid #ddd;">Date / Statut</th>
+                                        <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminTableMessagesEnvoyes"></tbody>
+                            </table>
+                        </div>
                     </div>
                     <!-- GESTION ET AJOUT DE NOUVEAUX PROGRAMMES OFFERTS -->
                     <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 20px;">
@@ -700,7 +736,7 @@
                     <!-- REGISTRE DES ANCIENS ÉTUDIANTS (ARCHIVES) -->
                     <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 20px;">
                         <h4 style="color: #7f8c8d;">🏛️ Dossier des Anciens Étudiants (Archives)</h4>
-                        <p style="font-size: 13px; color: #666;">Enregistrez ici les informations des anciens étudiants avec les mêmes critères (Nom, Matricule, Email, Téléphone, NIF/CIN, Filière, Historique financier).</p>
+                        <p style="font-size: 13px; color: #666;">Enregistrez ici les informations des anciens étudiants avec les mêmes critères (Nom, Matricule, Email, Téléphone, NIF/CIN, Filière, Historique financier). Ils peuvent se connecter avec leur matricule et télécharger leur badge.</p>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
                             <input type="text" id="ancienNom" placeholder="Nom complet" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
                             <input type="text" id="ancienCode" placeholder="Matricule (ex: hepp-2022-015)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
@@ -877,7 +913,6 @@
                 </div>
             </div>
         </div>
-
         <!-- ================= SECTION 7 : CONTACT (Isolé) ================= -->
         <div id="sec-contact" class="site-section">
             <div class="panel-section" style="margin-top: 0;">
@@ -891,14 +926,12 @@
             </div>
         </div>
     </div>
-
     <!-- Pied de page -->
     <footer>
         <p><strong>Hautes Études des Pratiques Pédagogiques (HEPP)</strong> — Fondée en Mars 2010</p>
         <p>Port-au-Prince, Haïti | Contact: secrétariat.hepp@gmail.com | (+509) 4647-5772</p>
         <p>© 2026 HEPP. Tous droits réservés.</p>
     </footer>
-
     <!-- Scripts JavaScript -->
     <script>
         // CONFIGURATION FIREBASE CLOUD
@@ -911,6 +944,45 @@
         const db = firebase.database();
         const MOT_DE_PASSE_ADMIN = "HeppAdmin#2026$Secure!";
         let etudiantConnecte = null;
+        let registreFichiersVirtuels = {};
+
+        // --- UTILITAIRE BLOB POUR TÉLÉCHARGEMENTS FIABLES ---
+        function telechargerDonneesBlob(nomFichier, dataUrl) {
+            if (!dataUrl) {
+                alert("Le fichier source est introuvable ou a été publié avant l'enregistrement des fichiers. Supprimez-le puis re-téléversez le PDF depuis l'Administration.");
+                return;
+            }
+            try {
+                if (dataUrl.startsWith("data:")) {
+                    const parties = dataUrl.split(",");
+                    const mimeMatch = parties[0].match(/:(.*?);/);
+                    const mimeType = mimeMatch ? mimeMatch[1] : "application/octet-stream";
+                    const binary = atob(parties[1]);
+                    const bytes = new Uint8Array(binary.length);
+                    for (let i = 0; i < binary.length; i++) {
+                        bytes[i] = binary.charCodeAt(i);
+                    }
+                    const blob = new Blob([bytes], { type: mimeType });
+                    const blobUrl = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = blobUrl;
+                    a.download = nomFichier || "document";
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+                } else {
+                    const a = document.createElement("a");
+                    a.href = dataUrl;
+                    a.download = nomFichier || "document";
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                }
+            } catch (err) {
+                alert("Erreur lors du téléchargement : " + err.message);
+            }
+        }
 
         // --- CHARGEMENT DES SÉMINAIRES CÔTÉ PUBLIC ---
         function chargerSeminairesPublic() {
@@ -941,7 +1013,6 @@
                 });
             });
         }
-
         // --- GESTION DE LA NAVIGATION ---
         function basculerSection(nomSection) {
             try {
@@ -951,13 +1022,11 @@
                     dropdown.style.display = 'none';
                     setTimeout(() => { dropdown.style.display = ''; }, 150);
                 }
-
                 // Masque toutes les sections du site
                 document.querySelectorAll('.site-section').forEach(sec => {
                     sec.style.setProperty('display', 'none', 'important');
                     sec.classList.remove('active-section');
                 });
-
                 // Cible la section demandée
                 const cible = document.getElementById('sec-' + nomSection) || document.getElementById(nomSection);
                 if (cible) {
@@ -967,7 +1036,6 @@
                 } else {
                     alert("Section introuvable : " + nomSection);
                 }
-
                 if (nomSection === 'apropos' && typeof chargerSeminairesPublic === 'function') {
                     chargerSeminairesPublic();
                 }
@@ -975,7 +1043,6 @@
                 console.error("Erreur navigation :", err);
             }
         }
-
         // --- 1. TÉLÉCHARGEMENT DU BADGE EN FORMAT JPEG (3x2 HD) ---
         function telechargerBadgeJPEG() {
             genererCanvasBadge((canvas) => {
@@ -991,7 +1058,6 @@
                 document.body.removeChild(link);
             });
         }
-
         // --- 2. TÉLÉCHARGEMENT DU BADGE EN FORMAT PDF (Format Badge 3x2 pouces / 76.2 x 50.8 mm) ---
         function telechargerBadgePDF() {
             genererCanvasBadge((canvas) => {
@@ -1012,7 +1078,6 @@
                 pdf.save(`Badge_Etudiant_${matricule}.pdf`);
             });
         }
-
         // --- 3. GÉNÉRATION DU CANVAS (Format 3x2 proportionnel 900x600) ---
         function genererCanvasBadge(callback) {
             const nom = document.getElementById("badgeNom")?.innerText || "Etudiant";
@@ -1024,6 +1089,7 @@
             const email = document.getElementById("badgeEmail")?.innerText || "";
             const photoSrc = document.getElementById("badgePhoto")?.src || "https://via.placeholder.com/120";
             const logoSrc = "logo.jpeg";
+            const statutBadge = etudiantConnecte && etudiantConnecte.estAncien ? "• ANCIEN(NE)" : "• ADMIS(E)";
             
             const urlVerification = `https://hepp-edu.github.io/site-hepp/#verifier?matricule=${encodeURIComponent(matricule)}`;
             const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&ecc=H&margin=3&data=` + encodeURIComponent(urlVerification);
@@ -1031,7 +1097,6 @@
             canvas.width = 900;
             canvas.height = 600;
             const ctx = canvas.getContext("2d");
-
             function chargerImage(url) {
                 return new Promise((resolve) => {
                     const img = new Image();
@@ -1045,60 +1110,49 @@
                     };
                 });
             }
-
             Promise.all([chargerImage(logoSrc), chargerImage(photoSrc), chargerImage(qrSrc)]).then(([imgLogo, imgPhoto, imgQR]) => {
                 ctx.fillStyle = "#ffffff";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
-
                 ctx.strokeStyle = "#1B365D";
                 ctx.lineWidth = 8;
                 ctx.strokeRect(4, 4, canvas.width - 8, canvas.height - 8);
-
                 ctx.fillStyle = "#1B365D";
                 ctx.fillRect(8, 8, canvas.width - 16, 102);
                 ctx.fillStyle = "#ffc107";
                 ctx.fillRect(8, 110, canvas.width - 16, 6);
-
                 ctx.fillStyle = "#ffffff";
                 ctx.fillRect(18, 18, 84, 84);
                 ctx.drawImage(imgLogo, 20, 20, 80, 80);
-
                 ctx.fillStyle = "#ffc107";
                 ctx.font = "bold 13px Montserrat, Arial, sans-serif";
                 ctx.fillText("HAUTES ÉTUDES DES PRATIQUES PÉDAGOGIQUES", 118, 42);
                 ctx.fillStyle = "#ffffff";
                 ctx.font = "bold 22px Montserrat, Arial, sans-serif";
                 ctx.fillText("CARTE D'ÉTUDIANT OFFICIELLE", 118, 78);
-
                 ctx.fillStyle = "#ffc107";
                 ctx.font = "bold 20px Poppins, Arial, sans-serif";
                 ctx.textAlign = "right";
                 ctx.fillText("2026-2027", canvas.width - 28, 66);
                 ctx.textAlign = "left";
-
                 ctx.strokeStyle = "#1B365D";
                 ctx.lineWidth = 6;
                 ctx.strokeRect(28, 138, 175, 225);
                 ctx.drawImage(imgPhoto, 31, 141, 169, 219);
-
                 ctx.fillStyle = "#e8f5e9";
-                ctx.fillRect(52, 378, 128, 36);
+                ctx.fillRect(42, 378, 148, 36);
                 ctx.fillStyle = "#28a745";
-                ctx.font = "bold 16px Poppins, Arial, sans-serif";
-                ctx.fillText("• ADMIS(E)", 68, 402);
-
+                ctx.font = "bold 15px Poppins, Arial, sans-serif";
+                ctx.fillText(statutBadge, 52, 402);
                 ctx.fillStyle = "#1B365D";
                 ctx.font = "bold 28px Montserrat, Arial, sans-serif";
                 ctx.textAlign = "center";
                 ctx.fillText(nom.toUpperCase(), 485, 162);
                 ctx.textAlign = "left";
-
                 ctx.fillStyle = "#f8f9fa";
                 ctx.fillRect(222, 185, 445, 232);
                 ctx.strokeStyle = "#e1e4e8";
                 ctx.lineWidth = 2;
                 ctx.strokeRect(222, 185, 445, 232);
-
                 ctx.font = "bold 18.5px Poppins, Arial, sans-serif";
                 let yPos = 220;
                 const lignes = [
@@ -1115,7 +1169,6 @@
                     ctx.fillText(ligne.val, 355, yPos);
                     yPos += 39;
                 });
-
                 ctx.fillStyle = "#ffffff";
                 ctx.fillRect(686, 200, 178, 178);
                 ctx.strokeStyle = "#dcdcdc";
@@ -1127,7 +1180,6 @@
                 ctx.textAlign = "center";
                 ctx.fillText("Vérificateur", 775, 400);
                 ctx.textAlign = "left";
-
                 ctx.fillStyle = "#1B365D";
                 ctx.fillRect(8, 526, canvas.width - 16, 66);
                 ctx.fillStyle = "#ffc107";
@@ -1138,7 +1190,6 @@
                 callback(canvas);
             });
         }
-
         // --- CONNEXION ADMINISTRATEUR ---
         function verifierAdmin() {
             const inputElement = document.getElementById("adminPasswordInput");
@@ -1158,43 +1209,67 @@
                 chargerControleGlobalTravaux();
                 chargerAdminDocuments();
                 chargerAdminProgrammes();
+                chargerSelectDestinatairesMessages();
+                chargerAdminMessagesEnvoyes();
             } else {
                 document.getElementById("erreurLogin").style.display = "block";
             }
         }
-
         function deconnexionAdmin() {
             document.getElementById("adminDashboard").style.display = "none";
             document.getElementById("adminLoginBox").style.display = "block";
             document.getElementById("adminPasswordInput").value = "";
         }
-
-        // --- ESPACE ÉTUDIANT ---
+        // --- ESPACE ÉTUDIANT (ADMIS + ANCIENS ÉTUDIANTS) ---
         function verifierAccesEtudiant() {
             const inputEl = document.getElementById("etudiantIdInput");
             const errEl = document.getElementById("erreurLoginEtudiant");
             if (!inputEl) return;
             const saisie = inputEl.value.trim().toLowerCase();
+            if (!saisie) {
+                if (errEl) errEl.style.display = "block";
+                return;
+            }
             
-            db.ref("hepp_etudiants_admis").once('value', (snapshot) => {
-                const data = snapshot.val() || {};
-                let etudiants = Object.values(data);
-                etudiantConnecte = etudiants.find(e => 
-                    (e.email && e.email.toLowerCase() === saisie) || 
-                    (e.code && e.code.toLowerCase() === saisie)
-                );
+            Promise.all([
+                db.ref("hepp_etudiants_admis").once('value'),
+                db.ref("hepp_anciens_etudiants").once('value')
+            ]).then(([snapAdmis, snapAnciens]) => {
+                const dataAdmis = snapAdmis.val() || {};
+                const dataAnciens = snapAnciens.val() || {};
+
+                let trouveAdmis = null;
+                for (let key in dataAdmis) {
+                    const e = dataAdmis[key];
+                    if ((e.email && e.email.toLowerCase() === saisie) || (e.code && e.code.toLowerCase() === saisie)) {
+                        trouveAdmis = { ...e, firebaseKey: key, estAncien: false };
+                        break;
+                    }
+                }
+
+                let trouveAncien = null;
+                for (let key in dataAnciens) {
+                    const a = dataAnciens[key];
+                    if ((a.email && a.email.toLowerCase() === saisie) || (a.code && a.code.toLowerCase() === saisie)) {
+                        trouveAncien = { ...a, firebaseKey: key, estAncien: true };
+                        break;
+                    }
+                }
+
+                etudiantConnecte = trouveAdmis || trouveAncien;
+
                 if (etudiantConnecte) {
                     document.getElementById("etudiantLoginBox").style.display = "none";
                     document.getElementById("etudiantDashboard").style.display = "flex";
                     if (errEl) errEl.style.display = "none";
                     chargerDonneesBadgeEtudiant();
+                    mettreAJourCompteurMessagesNonLus();
                     afficherOngletEtudiant('badge');
                 } else {
                     if (errEl) errEl.style.display = "block";
                 }
             });
         }
-
         function chargerDonneesBadgeEtudiant() {
             if (!etudiantConnecte) return;
             document.getElementById("badgeNom").innerText = etudiantConnecte.nom || "Nom Inconnu";
@@ -1203,6 +1278,21 @@
             document.getElementById("badgeNifCin").innerText = etudiantConnecte.nifCin || "N/A";
             document.getElementById("badgeTel").innerText = etudiantConnecte.tel || "+509 0000-0000";
             document.getElementById("badgeEmail").innerText = etudiantConnecte.email || "etudiant@hepp.edu";
+
+            const statutLabel = document.getElementById("badgeStatutLabel");
+            if (statutLabel) {
+                if (etudiantConnecte.estAncien) {
+                    statutLabel.innerText = "● ANCIEN(NE)";
+                    statutLabel.style.color = "#004080";
+                    statutLabel.style.background = "#e3f2fd";
+                    statutLabel.style.borderColor = "#90caf9";
+                } else {
+                    statutLabel.innerText = "● ADMIS(E)";
+                    statutLabel.style.color = "#28a745";
+                    statutLabel.style.background = "#e8f5e9";
+                    statutLabel.style.borderColor = "#c8e6c9";
+                }
+            }
             
             const badgePhoto = document.getElementById("badgePhoto");
             badgePhoto.src = etudiantConnecte.photoUrl || "https://via.placeholder.com/110";
@@ -1214,7 +1304,6 @@
                 qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&ecc=H&margin=3&data=" + encodeURIComponent(urlVerif);
             }
         }
-
         function chargerPhotoEtudiant(event) {
             const file = event.target.files[0];
             if (file) {
@@ -1224,11 +1313,12 @@
                     document.getElementById("badgePhoto").src = photoBase64;
                     if (etudiantConnecte) {
                         etudiantConnecte.photoUrl = photoBase64;
-                        db.ref("hepp_etudiants_admis").once('value', (snapshot) => {
+                        const cheminCollection = etudiantConnecte.estAncien ? "hepp_anciens_etudiants" : "hepp_etudiants_admis";
+                        db.ref(cheminCollection).once('value', (snapshot) => {
                             const data = snapshot.val() || {};
                             for (let key in data) {
                                 if (data[key].code === etudiantConnecte.code) {
-                                    db.ref("hepp_etudiants_admis/" + key).update({ photoUrl: photoBase64 });
+                                    db.ref(cheminCollection + "/" + key).update({ photoUrl: photoBase64 });
                                     break;
                                 }
                             }
@@ -1239,19 +1329,193 @@
                 reader.readAsDataURL(file);
             }
         }
-
         function afficherOngletEtudiant(nomOnglet) {
             const onglets = document.querySelectorAll(".etudiant-onglet");
             onglets.forEach(o => o.style.display = "none");
             const cible = document.getElementById("onglet-" + nomOnglet);
             if (cible) cible.style.display = "block";
         }
-
         function deconnexionEtudiant() {
             etudiantConnecte = null;
             document.getElementById("etudiantDashboard").style.display = "none";
             document.getElementById("etudiantLoginBox").style.display = "block";
             document.getElementById("etudiantIdInput").value = "";
+            const badgeNonLus = document.getElementById("badgeNonLusLettres");
+            if (badgeNonLus) badgeNonLus.style.display = "none";
+        }
+
+        // --- BOÎTE AUX LETTRES ÉTUDIANT & ADMINISTRATION ---
+        function chargerSelectDestinatairesMessages() {
+            const select = document.getElementById("selectDestinataireMessage");
+            if (!select) return;
+            Promise.all([
+                db.ref("hepp_etudiants_admis").once('value'),
+                db.ref("hepp_anciens_etudiants").once('value')
+            ]).then(([snapAdmis, snapAnciens]) => {
+                const dataAdmis = snapAdmis.val() || {};
+                const dataAnciens = snapAnciens.val() || {};
+                select.innerHTML = '<option value="">-- Sélectionner un étudiant ou ancien étudiant --</option>';
+
+                Object.values(dataAdmis).forEach(et => {
+                    if (!et.code) return;
+                    const opt = document.createElement("option");
+                    opt.value = et.code;
+                    opt.textContent = `[Admis] ${et.nom} (${et.code})`;
+                    select.appendChild(opt);
+                });
+
+                Object.values(dataAnciens).forEach(anc => {
+                    if (!anc.code) return;
+                    const opt = document.createElement("option");
+                    opt.value = anc.code;
+                    opt.textContent = `[Ancien] ${anc.nom} (${anc.code})`;
+                    select.appendChild(opt);
+                });
+            });
+        }
+
+        function synchroniserMatriculeDestinataire() {
+            const select = document.getElementById("selectDestinataireMessage");
+            const inputMat = document.getElementById("destinataireMatriculeMessage");
+            if (select && inputMat && select.value) {
+                inputMat.value = select.value;
+            }
+        }
+
+        function envoyerMessageDirectEtudiant() {
+            const matriculeInput = document.getElementById("destinataireMatriculeMessage");
+            const objetInput = document.getElementById("objetMessageEtudiant");
+            const corpsInput = document.getElementById("corpsMessageEtudiant");
+            const selectDest = document.getElementById("selectDestinataireMessage");
+
+            const matricule = (matriculeInput ? matriculeInput.value.trim() : "");
+            const objet = (objetInput ? objetInput.value.trim() : "");
+            const message = (corpsInput ? corpsInput.value.trim() : "");
+
+            if (!matricule || !objet || !message) {
+                alert("Veuillez indiquer le matricule du destinataire, l'objet et le contenu du message.");
+                return;
+            }
+
+            let nomDestinataire = matricule;
+            if (selectDest && selectDest.selectedIndex > 0) {
+                nomDestinataire = selectDest.options[selectDest.selectedIndex].text;
+            }
+
+            const payload = {
+                destinataireCode: matricule,
+                destinataireNom: nomDestinataire,
+                objet: objet,
+                message: message,
+                expediteur: "Administration HEPP",
+                date: new Date().toLocaleString('fr-FR'),
+                lu: false
+            };
+
+            db.ref("hepp_messages_etudiants").push(payload, (err) => {
+                if (err) {
+                    alert("Erreur lors de l'envoi du message : " + err.message);
+                    return;
+                }
+                if (objetInput) objetInput.value = "";
+                if (corpsInput) corpsInput.value = "";
+                alert("Message envoyé dans la boîte aux lettres de l'étudiant (" + matricule + ") !");
+            });
+        }
+
+        function chargerAdminMessagesEnvoyes() {
+            const tbody = document.getElementById("adminTableMessagesEnvoyes");
+            if (!tbody) return;
+            db.ref("hepp_messages_etudiants").on('value', (snapshot) => {
+                const data = snapshot.val() || {};
+                const keys = Object.keys(data).reverse();
+                tbody.innerHTML = "";
+                if (keys.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="4" style="padding: 10px; text-align: center; color: #666; font-style: italic;">Aucun message envoyé pour le moment.</td></tr>`;
+                    return;
+                }
+                keys.forEach(key => {
+                    const msg = data[key];
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td style="padding: 8px; border: 1px solid #ddd;"><strong>${msg.destinataireCode || ''}</strong><br><small style="color:#555;">${msg.destinataireNom || ''}</small></td>
+                        <td style="padding: 8px; border: 1px solid #ddd;"><strong>${msg.objet || ''}</strong><br><span style="color:#444;">${msg.message || ''}</span></td>
+                        <td style="padding: 8px; border: 1px solid #ddd;"><small>${msg.date || ''}</small><br><span style="font-size:11px; font-weight:bold; color:${msg.lu ? '#28a745' : '#e67e22'};">${msg.lu ? '✔ Lu' : '● Non lu'}</span></td>
+                        <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">
+                            <button onclick="supprimerMessageEtudiant('${key}')" style="padding: 4px 8px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 11px;">Supprimer</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            });
+        }
+
+        function supprimerMessageEtudiant(key) {
+            if (confirm("Supprimer ce message ?")) {
+                db.ref("hepp_messages_etudiants/" + key).remove();
+            }
+        }
+
+        function mettreAJourCompteurMessagesNonLus() {
+            if (!etudiantConnecte || !etudiantConnecte.code) return;
+            const badgeEl = document.getElementById("badgeNonLusLettres");
+            if (!badgeEl) return;
+            db.ref("hepp_messages_etudiants").once('value', (snapshot) => {
+                const data = snapshot.val() || {};
+                const nonLus = Object.values(data).filter(m =>
+                    m.destinataireCode &&
+                    m.destinataireCode.toLowerCase() === etudiantConnecte.code.toLowerCase() &&
+                    !m.lu
+                ).length;
+                if (nonLus > 0) {
+                    badgeEl.innerText = nonLus;
+                    badgeEl.style.display = "inline-block";
+                } else {
+                    badgeEl.style.display = "none";
+                }
+            });
+        }
+
+        function chargerBoiteLettresEtudiant() {
+            afficherOngletEtudiant('boite-lettres');
+            const conteneur = document.getElementById("listeMessagesEtudiant");
+            if (!conteneur || !etudiantConnecte) return;
+            conteneur.innerHTML = "<p style='color:#666; font-style:italic;'>Chargement de vos messages...</p>";
+
+            db.ref("hepp_messages_etudiants").once('value', (snapshot) => {
+                const data = snapshot.val() || {};
+                const mesMessages = Object.keys(data)
+                    .map(key => ({ ...data[key], msgKey: key }))
+                    .filter(m => m.destinataireCode && m.destinataireCode.toLowerCase() === etudiantConnecte.code.toLowerCase())
+                    .reverse();
+
+                conteneur.innerHTML = "";
+                if (mesMessages.length === 0) {
+                    conteneur.innerHTML = `<p style="color: #666; font-style: italic; text-align: center; padding: 20px; background: #f8f9fa; border-radius: 6px;">Votre boîte aux lettres est vide pour le moment.</p>`;
+                    mettreAJourCompteurMessagesNonLus();
+                    return;
+                }
+
+                mesMessages.forEach(m => {
+                    if (!m.lu && m.msgKey) {
+                        db.ref("hepp_messages_etudiants/" + m.msgKey).update({ lu: true });
+                    }
+                    const div = document.createElement("div");
+                    div.style.cssText = `padding: 16px; border: 1px solid ${!m.lu ? '#004080' : '#ddd'}; border-left: 5px solid ${!m.lu ? '#ffc107' : '#004080'}; border-radius: 6px; background: ${!m.lu ? '#f4f8ff' : '#fafafa'};`;
+                    div.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                            <strong style="color:#1B365D; font-size:15px;">📩 ${m.objet || 'Message de l’administration'}</strong>
+                            <small style="color:#666;">${m.date || ''}</small>
+                        </div>
+                        <div style="font-size:12px; color:#004080; margin-bottom:8px;">De : <strong>${m.expediteur || 'Administration HEPP'}</strong></div>
+                        <p style="margin:0; color:#333; font-size:13.5px; line-height:1.6; white-space:pre-line;">${m.message || ''}</p>
+                    `;
+                    conteneur.appendChild(div);
+                });
+
+                const badgeEl = document.getElementById("badgeNonLusLettres");
+                if (badgeEl) badgeEl.style.display = "none";
+            });
         }
 
         // --- CHARGEMENT DES COURS CÔTÉ ÉTUDIANT ---
@@ -1267,7 +1531,6 @@
                 icone.innerText = dossiersCoursOuverts[firebaseKey] ? '📂' : '📁';
             }
         }
-
         function chargerCoursEtudiant() {
             afficherOngletEtudiant('cours');
             const conteneur = document.getElementById("listeCoursDossiersEtudiant");
@@ -1374,7 +1637,6 @@
                 });
             });
         }
-
         function soumettreDevoir(firebaseKey) {
             if (!etudiantConnecte) {
                 alert("Session expirée, veuillez vous reconnecter.");
@@ -1389,11 +1651,9 @@
             const fichier = fileInput.files[0];
             const titreDevoir = titreInput ? titreInput.value.trim() : "";
             dossiersCoursOuverts[firebaseKey] = true;
-
             const devoirRef = db.ref(`hepp_dossiers_cours/${firebaseKey}/devoirs`).push();
             const devoirKey = devoirRef.key;
             const fileId = `devoir_${firebaseKey}_${devoirKey}`;
-
             const payloadDevoir = {
                 etudiantCode: etudiantConnecte.code,
                 etudiantNom: etudiantConnecte.nom,
@@ -1403,7 +1663,6 @@
                 fileId: fileId,
                 date: new Date().toLocaleString('fr-FR')
             };
-
             const reader = new FileReader();
             reader.onload = function(e) {
                 const fileBase64 = e.target.result;
@@ -1433,7 +1692,6 @@
             };
             reader.readAsDataURL(fichier);
         }
-
         function supprimerDevoirEtudiant(coursKey, devoirKey, fileId) {
             if (!confirm("Voulez-vous vraiment supprimer ce devoir déposé par l'étudiant ?")) {
                 return;
@@ -1454,7 +1712,6 @@
                 alert("Erreur lors de la suppression : " + err.message);
             });
         }
-
         function telechargerFichierAlaDemande(nomFichier, fileId, ancienneData) {
             if (!fileId && ancienneData) {
                 lancerTelechargementDirect(nomFichier, ancienneData);
@@ -1469,7 +1726,6 @@
                 }
             });
         }
-
         function lancerTelechargementDirect(nomFichier, dataUrl) {
             const lien = document.createElement("a");
             lien.href = dataUrl;
@@ -1478,7 +1734,6 @@
             lien.click();
             document.body.removeChild(lien);
         }
-
         function changerOngletCours(subId, type) {
             ['pdf', 'video', 'audio', 'image'].forEach(t => {
                 const el = document.getElementById(`content_${t}_${subId}`);
@@ -1490,20 +1745,14 @@
                 }
             });
         }
-
-        function telechargerFichierVirtuel(nomFichier, type, fileData) {
-            if (fileData) {
-                const a = document.createElement('a');
-                a.href = fileData;
-                a.download = nomFichier;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-            } else {
+        function telechargerFichierVirtuel(itemId) {
+            const item = registreFichiersVirtuels[itemId];
+            if (!item) {
                 alert("Le fichier source est introuvable ou vide.");
+                return;
             }
+            telechargerDonneesBlob(item.nomFichier, item.fileData);
         }
-
         function chargerBibliothequeEtudiant() {
             afficherOngletEtudiant('bibliotheque');
             const conteneur = document.getElementById("listeDocumentsBibliotheque");
@@ -1511,12 +1760,18 @@
             conteneur.innerHTML = "";
             db.ref("hepp_bibliotheque").once('value', (snapshot) => {
                 const data = snapshot.val() || {};
-                let documents = Object.values(data);
-                if (documents.length === 0) {
+                const keys = Object.keys(data);
+                if (keys.length === 0) {
                     conteneur.innerHTML = `<p style="color: #666; font-style: italic;">Aucun document disponible.</p>`;
                     return;
                 }
-                documents.forEach(doc => {
+                keys.forEach(key => {
+                    const doc = data[key];
+                    const itemId = "bib_" + key;
+                    registreFichiersVirtuels[itemId] = {
+                        nomFichier: doc.nomFichier || "document.pdf",
+                        fileData: doc.fileData || ""
+                    };
                     const div = document.createElement("div");
                     div.style.cssText = "padding: 15px; border: 1px solid #ddd; border-radius: 6px; background: #fafafa; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;";
                     div.innerHTML = `
@@ -1525,13 +1780,12 @@
                         <h4 style="margin: 8px 0 3px 0; color: #004080;">${doc.titre}</h4>
                         <small style="color: #666;">Fichier : ${doc.nomFichier}</small>
                       </div>
-                      <button onclick="telechargerFichierVirtuel('${doc.nomFichier}', 'Bibliothèque', '${doc.fileData || ''}')" style="padding: 8px 15px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px;">Télécharger</button>
+                      <button type="button" onclick="telechargerFichierVirtuel('${itemId}')" style="padding: 8px 15px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px;">Télécharger</button>
                     `;
                     conteneur.appendChild(div);
                 });
             });
         }
-
         function chargerCertificatsEtudiant() {
             afficherOngletEtudiant('certificats');
             const conteneur = document.getElementById("listeCertificatsEtudiant");
@@ -1539,14 +1793,18 @@
             conteneur.innerHTML = "Chargement de vos diplômes...";
             db.ref("hepp_certificats").once('value', (snapshot) => {
                 const data = snapshot.val() || {};
-                let certificats = Object.values(data);
-                let mesCertificats = certificats.filter(c => c.etudiantCode === etudiantConnecte.code);
+                const keys = Object.keys(data);
                 conteneur.innerHTML = "";
-                if (mesCertificats.length === 0) {
-                    conteneur.innerHTML = `<p style="color: #666; font-style: italic; text-align: center;">Aucun diplôme ou certificat disponible pour le moment.</p>`;
-                    return;
-                }
-                mesCertificats.forEach(cert => {
+                let count = 0;
+                keys.forEach(key => {
+                    const cert = data[key];
+                    if (cert.etudiantCode !== etudiantConnecte.code) return;
+                    count++;
+                    const certId = "cert_" + key;
+                    registreFichiersVirtuels[certId] = {
+                        nomFichier: cert.nomFichier || "certificat.pdf",
+                        fileData: cert.fileData || ""
+                    };
                     const div = document.createElement("div");
                     div.style.cssText = "padding: 15px; border: 2px solid #27ae60; border-radius: 6px; background: #f4fcf7; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;";
                     div.innerHTML = `
@@ -1555,13 +1813,15 @@
                         <h4 style="margin: 8px 0 3px 0; color: #27ae60;">🎓 ${cert.titre}</h4>
                         <small style="color: #666;">Fichier PDF : ${cert.nomFichier}</small>
                       </div>
-                      <button onclick="telechargerFichierVirtuel('${cert.nomFichier}', 'Diplôme/Certificat', '${cert.fileData || ''}')" style="padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px;">📥 Télécharger en PDF</button>
+                      <button type="button" onclick="telechargerFichierVirtuel('${certId}')" style="padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px;">📥 Télécharger en PDF</button>
                     `;
                     conteneur.appendChild(div);
                 });
+                if (count === 0) {
+                    conteneur.innerHTML = `<p style="color: #666; font-style: italic; text-align: center;">Aucun diplôme ou certificat disponible pour le moment.</p>`;
+                }
             });
         }
-
         // --- CONTRÔLE GLOBAL DES TRAVAUX (ADMIN / PROFESSEURS) ---
         function chargerControleGlobalTravaux() {
             const tbody = document.getElementById("tableControleGlobalTravaux");
@@ -1633,7 +1893,6 @@
                 });
             });
         }
-
         function enregistrerNoteDevoir(coursKey, devoirKey) {
             const inputEl = document.getElementById(`note_${coursKey}_${devoirKey}`);
             if (!inputEl) return;
@@ -1644,7 +1903,6 @@
                 alert("Note / retour enregistré et visible par l'étudiant !");
             });
         }
-
         // --- ADMINISTRATION ---
         let etiquetteCleModificationCourante = null;
         function ajouterEtudiantComplet() {
@@ -1676,6 +1934,7 @@
                     db.ref("hepp_etudiants_admis/" + etiquetteCleModificationCourante).set(etudiantModifie, () => {
                         nettoyerFormulaireEtudiant();
                         chargerEtudiantsComplet();
+                        chargerSelectDestinatairesMessages();
                         alert("Informations de l'étudiant mises à jour avec succès !");
                     });
                 });
@@ -1690,11 +1949,11 @@
                 db.ref("hepp_etudiants_admis").push(nouvelEtudiant, () => {
                     nettoyerFormulaireEtudiant();
                     chargerEtudiantsComplet();
+                    chargerSelectDestinatairesMessages();
                     alert("Étudiant enregistré et synchronisé dans le Cloud !");
                 });
             }
         }
-
         function nettoyerFormulaireEtudiant() {
             document.getElementById("adminNom").value = "";
             document.getElementById("adminCode").value = "";
@@ -1710,7 +1969,6 @@
                 btnEnregistrer.style.background = "#28a745";
             }
         }
-
         function chargerEtudiantsComplet() {
             const tbody = document.getElementById("listeEtudiantsCompletTable");
             const countEl = document.getElementById("totalEtudiantsCount");
@@ -1745,7 +2003,6 @@
                 });
             });
         }
-
         function mettreAJourFinances(key) {
             const nouveauVersement = document.getElementById(`versement_${key}`).value;
             const nouvelleBalance = document.getElementById(`balance_${key}`).value;
@@ -1756,7 +2013,6 @@
                 alert("Dossier financier mis à jour avec succès dans le Cloud !");
             });
         }
-
         function preparerModificationEtudiant(key, etudiantJsonStr) {
             const et = JSON.parse(decodeURIComponent(etudiantJsonStr));
             
@@ -1777,7 +2033,6 @@
             }
             window.scrollTo({ top: document.getElementById("adminNom").offsetTop - 100, behavior: 'smooth' });
         }
-
         function supprimerEtudiant(key) {
             if (confirm("Voulez-vous retirer cet étudiant du Cloud ?")) {
                 db.ref("hepp_etudiants_admis/" + key).remove(() => {
@@ -1785,7 +2040,6 @@
                 });
             }
         }
-
         function ajouterAncienEtudiant() {
             const nom = document.getElementById("ancienNom").value;
             const code = document.getElementById("ancienCode").value;
@@ -1797,7 +2051,7 @@
                 alert("Veuillez remplir les champs obligatoires (Nom, Matricule, Email).");
                 return;
             }
-            const ancien = { nom, code, email, tel, nifCin, filiere };
+            const ancien = { nom, code, email, tel, nifCin, filiere, photoUrl: "" };
             db.ref("hepp_anciens_etudiants").push(ancien, () => {
                 document.getElementById("ancienNom").value = "";
                 document.getElementById("ancienCode").value = "";
@@ -1805,10 +2059,10 @@
                 document.getElementById("ancienTel").value = "";
                 document.getElementById("ancienNifCin").value = "";
                 chargerAnciensEtudiants();
+                chargerSelectDestinatairesMessages();
                 alert("Ancien étudiant archivé avec succès dans le Cloud !");
             });
         }
-
         function chargerAnciensEtudiants() {
             const tbody = document.getElementById("listeAnciensEtudiantsTable");
             if (!tbody) return;
@@ -1835,7 +2089,6 @@
                 });
             });
         }
-
         function supprimerAncienEtudiant(key) {
             if (confirm("Supprimer cet ancien étudiant des archives ?")) {
                 db.ref("hepp_anciens_etudiants/" + key).remove(() => {
@@ -1843,7 +2096,6 @@
                 });
             }
         }
-
         function creerSeminaire() {
             const titre = document.getElementById("adminTitreSeminaire").value.trim();
             const date = document.getElementById("adminDateSeminaire").value.trim();
@@ -1861,7 +2113,6 @@
                 alert("Séminaire publié avec succès dans le Cloud !");
             });
         }
-
         function chargerAdminSeminaires() {
             const tbody = document.getElementById("adminTableSeminaires");
             if (!tbody) return;
@@ -1887,7 +2138,6 @@
                 });
             });
         }
-
         function supprimerSeminaire(key) {
             if (confirm("Supprimer ce séminaire ?")) {
                 db.ref("hepp_seminaires/" + key).remove(() => {
@@ -1895,7 +2145,6 @@
                 });
             }
         }
-
         function chargerAdminSelectEtudiantsCertificats() {
             const select = document.getElementById("selectEtudiantCertificat");
             if (!select) return;
@@ -1910,29 +2159,41 @@
                 });
             });
         }
-
         function ajouterCertificatEtudiant() {
             const select = document.getElementById("selectEtudiantCertificat");
             const titre = document.getElementById("adminTitreCertificat").value.trim();
             const fichierInput = document.getElementById("adminFichierCertificat");
-            if (!select.value || !titre || fichierInput.files.length === 0) {
+            if (!select || !select.value || !titre || !fichierInput || fichierInput.files.length === 0) {
                 alert("Veuillez sélectionner un étudiant, entrer un titre et choisir un fichier PDF.");
                 return;
             }
-            const certificat = {
-                etudiantCode: select.value,
-                titre: titre,
-                nomFichier: fichierInput.files[0].name
+            const file = fichierInput.files[0];
+            if (file.size > 2.5 * 1024 * 1024) {
+                alert("Le PDF dépasse 2,5 Mo : compressez-le avant de le téléverser.");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const certificat = {
+                    etudiantCode: select.value,
+                    titre: titre,
+                    nomFichier: file.name,
+                    fileData: e.target.result
+                };
+                db.ref("hepp_certificats").push(certificat, (err) => {
+                    if (err) {
+                        alert("Erreur lors du téléversement : " + err.message);
+                        return;
+                    }
+                    document.getElementById("adminTitreCertificat").value = "";
+                    document.getElementById("adminFichierCertificat").value = "";
+                    select.value = "";
+                    chargerAdminCertificats();
+                    alert("Diplôme/Certificat PDF téléversé et attribué avec succès !");
+                });
             };
-            db.ref("hepp_certificats").push(certificat, () => {
-                document.getElementById("adminTitreCertificat").value = "";
-                document.getElementById("adminFichierCertificat").value = "";
-                select.value = "";
-                chargerAdminCertificats();
-                alert("Diplôme/Certificat téléversé et attribué avec succès !");
-            });
+            reader.readAsDataURL(file);
         }
-
         function chargerAdminCertificats() {
             const tbody = document.getElementById("adminTableCertificats");
             if (!tbody) return;
@@ -1959,7 +2220,6 @@
                 });
             });
         }
-
         function supprimerCertificat(key) {
             if (confirm("Supprimer ce diplôme ou certificat ?")) {
                 db.ref("hepp_certificats/" + key).remove(() => {
@@ -1967,7 +2227,6 @@
                 });
             }
         }
-
         function creerDossierCours() {
             const titre = document.getElementById("adminTitreCours").value.trim();
             const programme = document.getElementById("adminProgrammeCours").value;
@@ -1985,7 +2244,6 @@
                 alert("Dossier de cours créé dans le Cloud !");
             });
         }
-
         function chargerAdminDossiersCours() {
             const conteneur = document.getElementById("adminListeDossiersCours");
             if (!conteneur) return;
@@ -2047,7 +2305,6 @@
                 });
             });
         }
-
         function ajouterDocAuCours(key) {
             const typeDoc = document.getElementById(`typeDoc_${key}`).value;
             const urlInput = document.getElementById(`urlDoc_${key}`) ? document.getElementById(`urlDoc_${key}`).value.trim() : "";
@@ -2101,7 +2358,6 @@
                 alert("Veuillez sélectionner un fichier ou coller un lien.");
             }
         }
-
         function supprimerDossierCours(key) {
             if (confirm("Supprimer ce dossier de cours du Cloud ?")) {
                 db.ref("hepp_dossiers_cours/" + key).remove(() => {
@@ -2110,8 +2366,7 @@
                 });
             }
         }
-
-                function ajouterDocumentBibliotheque() {
+        function ajouterDocumentBibliotheque() {
             const titre = document.getElementById("adminTitreDoc").value.trim();
             const categorie = document.getElementById("adminCategorieDoc").value;
             const fichierInput = document.getElementById("adminFichierDoc");
@@ -2144,112 +2399,6 @@
             };
             reader.readAsDataURL(file);
         }
-
-        function chargerBibliothequeEtudiant() {
-            afficherOngletEtudiant('bibliotheque');
-            const conteneur = document.getElementById("listeDocumentsBibliotheque");
-            if (!conteneur) return;
-            conteneur.innerHTML = "";
-            db.ref("hepp_bibliotheque").once('value', (snapshot) => {
-                const data = snapshot.val() || {};
-                let documents = Object.values(data);
-                if (documents.length === 0) {
-                    conteneur.innerHTML = `<p style="color: #666; font-style: italic;">Aucun document disponible.</p>`;
-                    return;
-                }
-                documents.forEach(doc => {
-                    const div = document.createElement("div");
-                    div.style.cssText = "padding: 15px; border: 1px solid #ddd; border-radius: 6px; background: #fafafa; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;";
-                    div.innerHTML = `
-                      <div>
-                        <span style="font-size: 11px; background: #004080; color: white; padding: 2px 6px; border-radius: 3px;">${doc.categorie}</span>
-                        <h4 style="margin: 8px 0 3px 0; color: #004080;">${doc.titre}</h4>
-                        <small style="color: #666;">Fichier : ${doc.nomFichier}</small>
-                      </div>
-                      <button type="button" onclick="telechargerFichierVirtuel('${encodeURIComponent(doc.nomFichier)}', 'Bibliothèque', '${encodeURIComponent(doc.fileData || '')}')" style="padding: 8px 15px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px;">Télécharger</button>
-                    `;
-                    conteneur.appendChild(div);
-                });
-            });
-        }
-
-        function ajouterCertificatEtudiant() {
-            const select = document.getElementById("selectEtudiantCertificat");
-            const titre = document.getElementById("adminTitreCertificat").value.trim();
-            const fichierInput = document.getElementById("adminFichierCertificat");
-            if (!select || !select.value || !titre || !fichierInput || fichierInput.files.length === 0) {
-                alert("Veuillez sélectionner un étudiant, entrer un titre et choisir un fichier PDF.");
-                return;
-            }
-            const file = fichierInput.files[0];
-            if (file.size > 2.5 * 1024 * 1024) {
-                alert("Le PDF dépasse 2,5 Mo : compressez-le avant de le téléverser.");
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const certificat = {
-                    etudiantCode: select.value,
-                    titre: titre,
-                    nomFichier: file.name,
-                    fileData: e.target.result
-                };
-                db.ref("hepp_certificats").push(certificat, (err) => {
-                    if (err) {
-                        alert("Erreur lors du téléversement : " + err.message);
-                        return;
-                    }
-                    document.getElementById("adminTitreCertificat").value = "";
-                    document.getElementById("adminFichierCertificat").value = "";
-                    select.value = "";
-                    chargerAdminCertificats();
-                    alert("Diplôme/Certificat PDF téléversé et attribué avec succès !");
-                });
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function chargerCertificatsEtudiant() {
-            afficherOngletEtudiant('certificats');
-            const conteneur = document.getElementById("listeCertificatsEtudiant");
-            if (!conteneur || !etudiantConnecte) return;
-            conteneur.innerHTML = "Chargement de vos diplômes...";
-            db.ref("hepp_certificats").once('value', (snapshot) => {
-                const data = snapshot.val() || {};
-                let certificats = Object.values(data);
-                let mesCertificats = certificats.filter(c => c.etudiantCode === etudiantConnecte.code);
-                conteneur.innerHTML = "";
-                if (mesCertificats.length === 0) {
-                    conteneur.innerHTML = `<p style="color: #666; font-style: italic; text-align: center;">Aucun diplôme ou certificat disponible pour le moment.</p>`;
-                    return;
-                }
-                mesCertificats.forEach(cert => {
-                    const div = document.createElement("div");
-                    div.style.cssText = "padding: 15px; border: 2px solid #27ae60; border-radius: 6px; background: #f4fcf7; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;";
-                    div.innerHTML = `
-                      <div>
-                        <span style="font-size: 11px; background: #27ae60; color: white; padding: 2px 6px; border-radius: 3px;">OFFICIEL VALIDÉ</span>
-                        <h4 style="margin: 8px 0 3px 0; color: #27ae60;">🎓 ${cert.titre}</h4>
-                        <small style="color: #666;">Fichier PDF : ${cert.nomFichier}</small>
-                      </div>
-                      <button type="button" onclick="telechargerFichierVirtuel('${encodeURIComponent(cert.nomFichier)}', 'Diplôme/Certificat', '${encodeURIComponent(cert.fileData || '')}')" style="padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px;">📥 Télécharger en PDF</button>
-                    `;
-                    conteneur.appendChild(div);
-                });
-            });
-        }
-
-        function telechargerFichierVirtuel(nomFichierEnc, type, fileDataEnc) {
-            const nomFichier = decodeURIComponent(nomFichierEnc || "document.pdf");
-            const fileData = decodeURIComponent(fileDataEnc || "");
-            if (fileData) {
-                lancerTelechargementDirect(nomFichier, fileData);
-            } else {
-                alert("Le fichier source est introuvable ou a été publié avant l'enregistrement des fichiers. Supprimez-le puis re-téléversez le PDF depuis l'Administration.");
-            }
-        }
-
-
         function chargerAdminDocuments() {
             const tbody = document.getElementById("adminTableDocuments");
             if (!tbody) return;
@@ -2274,7 +2423,6 @@
                 });
             });
         }
-
         function supprimerDocBibliotheque(key) {
             if (confirm("Voulez-vous supprimer ce document de la bibliothèque ?")) {
                 db.ref("hepp_bibliotheque/" + key).remove(() => {
@@ -2282,7 +2430,6 @@
                 });
             }
         }
-
         function creerProgramme() {
             const titre = document.getElementById("adminTitreProgramme").value.trim();
             const description = document.getElementById("adminDescProgramme").value.trim();
@@ -2299,7 +2446,6 @@
                 alert("Nouveau programme publié avec succès dans le Cloud !");
             });
         }
-
         function chargerAdminProgrammes() {
             const tbody = document.getElementById("adminTableProgrammes");
             if (!tbody) return;
@@ -2325,7 +2471,6 @@
                 });
             });
         }
-
         function supprimerDocDuCours(coursKey, docKey) {
             if (confirm("Voulez-vous vraiment supprimer ce document du cours ?")) {
                 db.ref(`hepp_dossiers_cours/${coursKey}/documents/${docKey}`).remove(() => {
@@ -2333,7 +2478,6 @@
                 });
             }
         }
-
         function supprimerProgramme(key) {
             if (confirm("Voulez-vous supprimer ce programme ?")) {
                 db.ref("hepp_programmes_offerts/" + key).remove(() => {
@@ -2342,7 +2486,6 @@
                 });
             }
         }
-
         function chargerProgrammesPublic() {
             const conteneur = document.getElementById("listeProgrammesDynamiques");
             if (!conteneur) return;
@@ -2372,7 +2515,6 @@
                 conteneur.innerHTML = htmlBase + htmlDyn;
             });
         }
-
         // --- VÉRIFICATEUR PAR QR CODE ---
         function verifierEtudiantParUrl() {
             const hash = window.location.hash;
@@ -2385,14 +2527,25 @@
                     conteneur.innerHTML = `<p style="color: red; text-align: center; font-weight: bold;">Matricule manquant dans le lien de vérification.</p>`;
                     return;
                 }
-                db.ref("hepp_etudiants_admis").once('value', (snapshot) => {
-                    const data = snapshot.val() || {};
-                    let etudiants = Object.values(data);
-                    let etudiantTrouve = etudiants.find(e => e.code && e.code.toLowerCase() === matricule.toLowerCase());
+                Promise.all([
+                    db.ref("hepp_etudiants_admis").once('value'),
+                    db.ref("hepp_anciens_etudiants").once('value')
+                ]).then(([snapAdmis, snapAnciens]) => {
+                    const dataAdmis = snapAdmis.val() || {};
+                    const dataAnciens = snapAnciens.val() || {};
+                    let etudiantTrouve = Object.values(dataAdmis).find(e => e.code && e.code.toLowerCase() === matricule.toLowerCase());
+                    let estAncien = false;
+                    if (!etudiantTrouve) {
+                        etudiantTrouve = Object.values(dataAnciens).find(a => a.code && a.code.toLowerCase() === matricule.toLowerCase());
+                        if (etudiantTrouve) estAncien = true;
+                    }
                     if (etudiantTrouve) {
                         let balanceRestante = parseFloat(etudiantTrouve.balance) || 0;
                         let enRegle = balanceRestante <= 0;
-                        let etatEtude = etudiantTrouve.etatEtude || "En cours";
+                        let etatEtude = estAncien ? "Achevé (Ancien(ne) Étudiant(e))" : (etudiantTrouve.etatEtude || "En cours");
+                        let statutHtml = estAncien
+                            ? `<span style="color: #004080; font-weight: bold;">● Ancien(ne) Étudiant(e) Officiel(le)</span>`
+                            : `<span style="color: #28a745; font-weight: bold;">● Étudiant(e) Officiel(le) Admis(e)</span>`;
                         conteneur.innerHTML = `
                             <div style="text-align: center; margin-bottom: 15px;">
                                 <img src="${etudiantTrouve.photoUrl || 'https://via.placeholder.com/110'}" style="width: 90px; height: 110px; object-fit: cover; border-radius: 6px; border: 3px solid #1B365D;" alt="Photo">
@@ -2401,7 +2554,7 @@
                             </div> 
                             <hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;">
                             <p style="font-size: 14px; margin: 8px 0;"><strong>📚 Filière :</strong> ${etudiantTrouve.filiere}</p>
-                            <p style="font-size: 14px; margin: 8px 0;"><strong>🏛️ Statut dans l'établissement :</strong> <span style="color: #28a745; font-weight: bold;">● Étudiant(e) Officiel(le) Admis(e)</span></p>
+                            <p style="font-size: 14px; margin: 8px 0;"><strong>🏛️ Statut dans l'établissement :</strong> ${statutHtml}</p>
                             <p style="font-size: 14px; margin: 8px 0;"><strong>💰 Situation financière :</strong> <span style="color: ${enRegle ? '#28a745' : '#dc3545'}; font-weight: bold;">${enRegle ? 'En règle (Solde soldé)' : 'Solde en cours (Reste à payer)'}</span></p>
                             <p style="font-size: 14px; margin: 8px 0;"><strong>🎓 État des études :</strong> <span style="color: #1B365D; font-weight: bold;">${etatEtude}</span></p>
                             <div style="margin-top: 20px; background: #e8f5e9; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #c8e6c9;">
@@ -2411,10 +2564,9 @@
                     } else {
                         conteneur.innerHTML = `<p style="color: red; text-align: center; font-weight: bold;">Aucun dossier actif trouvé pour le matricule : ${matricule}</p>`;
                     }
-                 });
-             }
+                });
+            }
         }
-
         window.addEventListener('load', () => {
             verifierEtudiantParUrl();
             chargerProgrammesPublic();
