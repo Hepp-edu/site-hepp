@@ -2111,25 +2111,144 @@
             }
         }
 
-        function ajouterDocumentBibliotheque() {
+                function ajouterDocumentBibliotheque() {
             const titre = document.getElementById("adminTitreDoc").value.trim();
             const categorie = document.getElementById("adminCategorieDoc").value;
             const fichierInput = document.getElementById("adminFichierDoc");
-            if (!titre || fichierInput.files.length === 0) {
+            if (!titre || !fichierInput || fichierInput.files.length === 0) {
                 alert("Veuillez entrer un titre et sélectionner un fichier.");
                 return;
             }
-            const nouveauDoc = {
-                titre: titre,
-                categorie: categorie,
-                nomFichier: fichierInput.files[0].name
+            const file = fichierInput.files[0];
+            if (file.size > 2.5 * 1024 * 1024) {
+                alert("Le fichier dépasse 2,5 Mo : compressez-le avant de le publier pour qu'il puisse être téléchargé.");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const nouveauDoc = {
+                    titre: titre,
+                    categorie: categorie,
+                    nomFichier: file.name,
+                    fileData: e.target.result
+                };
+                db.ref("hepp_bibliotheque").push(nouveauDoc, (err) => {
+                    if (err) {
+                        alert("Erreur lors de la publication : " + err.message);
+                        return;
+                    }
+                    document.getElementById("adminTitreDoc").value = "";
+                    document.getElementById("adminFichierDoc").value = "";
+                    alert("Document et fichier publiés dans la bibliothèque Cloud !");
+                });
             };
-            db.ref("hepp_bibliotheque").push(nouveauDoc, () => {
-                document.getElementById("adminTitreDoc").value = "";
-                document.getElementById("adminFichierDoc").value = "";
-                alert("Document publié dans la bibliothèque Cloud !");
+            reader.readAsDataURL(file);
+        }
+
+        function chargerBibliothequeEtudiant() {
+            afficherOngletEtudiant('bibliotheque');
+            const conteneur = document.getElementById("listeDocumentsBibliotheque");
+            if (!conteneur) return;
+            conteneur.innerHTML = "";
+            db.ref("hepp_bibliotheque").once('value', (snapshot) => {
+                const data = snapshot.val() || {};
+                let documents = Object.values(data);
+                if (documents.length === 0) {
+                    conteneur.innerHTML = `<p style="color: #666; font-style: italic;">Aucun document disponible.</p>`;
+                    return;
+                }
+                documents.forEach(doc => {
+                    const div = document.createElement("div");
+                    div.style.cssText = "padding: 15px; border: 1px solid #ddd; border-radius: 6px; background: #fafafa; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;";
+                    div.innerHTML = `
+                      <div>
+                        <span style="font-size: 11px; background: #004080; color: white; padding: 2px 6px; border-radius: 3px;">${doc.categorie}</span>
+                        <h4 style="margin: 8px 0 3px 0; color: #004080;">${doc.titre}</h4>
+                        <small style="color: #666;">Fichier : ${doc.nomFichier}</small>
+                      </div>
+                      <button type="button" onclick="telechargerFichierVirtuel('${encodeURIComponent(doc.nomFichier)}', 'Bibliothèque', '${encodeURIComponent(doc.fileData || '')}')" style="padding: 8px 15px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px;">Télécharger</button>
+                    `;
+                    conteneur.appendChild(div);
+                });
             });
         }
+
+        function ajouterCertificatEtudiant() {
+            const select = document.getElementById("selectEtudiantCertificat");
+            const titre = document.getElementById("adminTitreCertificat").value.trim();
+            const fichierInput = document.getElementById("adminFichierCertificat");
+            if (!select || !select.value || !titre || !fichierInput || fichierInput.files.length === 0) {
+                alert("Veuillez sélectionner un étudiant, entrer un titre et choisir un fichier PDF.");
+                return;
+            }
+            const file = fichierInput.files[0];
+            if (file.size > 2.5 * 1024 * 1024) {
+                alert("Le PDF dépasse 2,5 Mo : compressez-le avant de le téléverser.");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const certificat = {
+                    etudiantCode: select.value,
+                    titre: titre,
+                    nomFichier: file.name,
+                    fileData: e.target.result
+                };
+                db.ref("hepp_certificats").push(certificat, (err) => {
+                    if (err) {
+                        alert("Erreur lors du téléversement : " + err.message);
+                        return;
+                    }
+                    document.getElementById("adminTitreCertificat").value = "";
+                    document.getElementById("adminFichierCertificat").value = "";
+                    select.value = "";
+                    chargerAdminCertificats();
+                    alert("Diplôme/Certificat PDF téléversé et attribué avec succès !");
+                });
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function chargerCertificatsEtudiant() {
+            afficherOngletEtudiant('certificats');
+            const conteneur = document.getElementById("listeCertificatsEtudiant");
+            if (!conteneur || !etudiantConnecte) return;
+            conteneur.innerHTML = "Chargement de vos diplômes...";
+            db.ref("hepp_certificats").once('value', (snapshot) => {
+                const data = snapshot.val() || {};
+                let certificats = Object.values(data);
+                let mesCertificats = certificats.filter(c => c.etudiantCode === etudiantConnecte.code);
+                conteneur.innerHTML = "";
+                if (mesCertificats.length === 0) {
+                    conteneur.innerHTML = `<p style="color: #666; font-style: italic; text-align: center;">Aucun diplôme ou certificat disponible pour le moment.</p>`;
+                    return;
+                }
+                mesCertificats.forEach(cert => {
+                    const div = document.createElement("div");
+                    div.style.cssText = "padding: 15px; border: 2px solid #27ae60; border-radius: 6px; background: #f4fcf7; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;";
+                    div.innerHTML = `
+                      <div>
+                        <span style="font-size: 11px; background: #27ae60; color: white; padding: 2px 6px; border-radius: 3px;">OFFICIEL VALIDÉ</span>
+                        <h4 style="margin: 8px 0 3px 0; color: #27ae60;">🎓 ${cert.titre}</h4>
+                        <small style="color: #666;">Fichier PDF : ${cert.nomFichier}</small>
+                      </div>
+                      <button type="button" onclick="telechargerFichierVirtuel('${encodeURIComponent(cert.nomFichier)}', 'Diplôme/Certificat', '${encodeURIComponent(cert.fileData || '')}')" style="padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px;">📥 Télécharger en PDF</button>
+                    `;
+                    conteneur.appendChild(div);
+                });
+            });
+        }
+
+        function telechargerFichierVirtuel(nomFichierEnc, type, fileDataEnc) {
+            const nomFichier = decodeURIComponent(nomFichierEnc || "document.pdf");
+            const fileData = decodeURIComponent(fileDataEnc || "");
+            if (fileData) {
+                lancerTelechargementDirect(nomFichier, fileData);
+            } else {
+                alert("Le fichier source est introuvable ou a été publié avant l'enregistrement des fichiers. Supprimez-le puis re-téléversez le PDF depuis l'Administration.");
+            }
+        }
+
 
         function chargerAdminDocuments() {
             const tbody = document.getElementById("adminTableDocuments");
