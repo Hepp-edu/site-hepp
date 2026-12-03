@@ -288,6 +288,55 @@
         .btn-sm:hover {
             background-color: #11223f;
         }
+
+        /* Blocs dépliables au clic dans l'Administration */
+        .admin-accordion-card {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #d5dde5;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+        .admin-accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: #f8fafc;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+        .admin-accordion-header:hover {
+            background: #eef3f8;
+        }
+        .admin-accordion-title {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .admin-accordion-arrow {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            background: #e2e8f0;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+        .admin-accordion-body {
+            display: none;
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+        .admin-accordion-body.open {
+            display: block;
+        }
+
         footer {
             background-color: var(--primary);
             color: white;
@@ -334,6 +383,7 @@
             </div>
         </div>
     </header>
+
     <!-- ================= SECTION 1 : ACCUEIL ================= -->
     <div id="sec-accueil" class="site-section active-section">
         <section class="hero">
@@ -395,6 +445,7 @@
             </div>
         </div>
     </div>
+
     <div class="container">
         <!-- ================= SECTION 2 : À PROPOS ET PROGRAMMES (Isolé) ================= -->
         <div id="sec-apropos" class="site-section">
@@ -429,6 +480,7 @@
                 </div>
             </div>
         </div>
+
         <!-- ================= SECTION 3 : ADMISSION / FICHE D'INSCRIPTION (Isolé) ================= -->
         <div id="sec-inscription" class="site-section">
             <div class="panel-section" style="margin-top: 0;">
@@ -485,6 +537,7 @@
                 </form>
             </div>
         </div>
+
         <!-- ================= SECTION 4 : ESPACE ÉTUDIANT (Isolé) ================= -->
         <div id="sec-espace-etudiant" class="site-section">
             <div class="panel-section" style="margin-top: 0;">
@@ -497,6 +550,7 @@
                     <button onclick="verifierAccesEtudiant()" style="width: 100%; padding: 12px; background: #004080; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold;">Accéder à mon espace</button>
                     <p id="erreurLoginEtudiant" style="color: red; margin-top: 12px; display: none; font-size: 14px;">Identifiant introuvable dans le registre des étudiants et anciens étudiants.</p>
                 </div>
+
                 <div id="etudiantDashboard" style="display: none; gap: 20px; margin-top: 20px; flex-wrap: wrap; flex-direction: column;">
                     <div style="background: white; padding: 15px 25px; border-radius: 8px; border: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
                         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -616,6 +670,7 @@
                 </div>
             </div>
         </div>
+
         <!-- ================= SECTION 5 : ADMINISTRATION (Isolé) ================= -->
         <div id="sec-administration" class="site-section">
             <div class="panel-section" style="margin-top: 0;">
@@ -627,278 +682,365 @@
                     <button onclick="verifierAdmin()" style="width: 100%; padding: 10px; background: #004080; color: white; border: none; border-radius: 4px; cursor: pointer;">Se connecter</button>
                     <p id="erreurLogin" style="color: red; margin-top: 10px; display: none;">Mot de passe incorrect.</p>
                 </div>
+
                 <div id="adminDashboard" style="display: none;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                        <h3 style="color: #28a745;">Bienvenue, Administrateur (Mode Cloud Synchro)</h3>
-                        <button onclick="deconnexionAdmin()" style="padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer;">Se déconnecter</button>
-                    </div>
-                    <!-- BOÎTE AUX LETTRES DIRECTE AUX ÉTUDIANTS -->
-                    <div style="background: white; padding: 20px; border-radius: 6px; border: 2px solid #004080; margin-bottom: 20px;">
-                        <h4 style="color: #004080; margin-top: 0;">✉️ Boîte aux Lettres — Envoyer un Message Direct à un Étudiant</h4>
-                        <p style="font-size: 13px; color: #666;">Adressez un message ciblé directement dans la boîte aux lettres d'un étudiant actuel ou d'un ancien étudiant.</p>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-                            <select id="selectDestinataireMessage" onchange="synchroniserMatriculeDestinataire()" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: white; box-sizing: border-box;">
-                                <option value="">-- Sélectionner un étudiant ou ancien étudiant --</option>
-                            </select>
-                            <input type="text" id="destinataireMatriculeMessage" placeholder="Matricule du destinataire (ex: hepp-2026-001)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                        </div>
-                        <div style="margin-bottom: 10px;">
-                            <input type="text" id="objetMessageEtudiant" placeholder="Objet du message (ex: Convocation, Rappel administratif, Information...)" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                        </div>
-                        <div style="margin-bottom: 12px;">
-                            <textarea id="corpsMessageEtudiant" placeholder="Rédigez votre message à l'intention de l'étudiant..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; height: 75px; font-family: 'Poppins', sans-serif; box-sizing: border-box;"></textarea>
-                        </div>
-                        <button onclick="envoyerMessageDirectEtudiant()" style="padding: 10px 20px; background: #004080; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">📨 Envoyer dans la boîte aux lettres</button>
-                        <div style="margin-top: 15px; overflow-x: auto;">
-                            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-                                <thead>
-                                    <tr style="background: #f1f1f1; text-align: left;">
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Destinataire (Matricule)</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Objet & Message</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Date / Statut</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="adminTableMessagesEnvoyes"></tbody>
-                            </table>
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+                        <h3 style="color: #28a745; margin: 0;">Bienvenue, Administrateur (Mode Cloud Synchro)</h3>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button onclick="toutBasculerAccordionsAdmin(true)" style="padding: 6px 12px; background: #1B365D; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">▼ Tout dérouler</button>
+                            <button onclick="toutBasculerAccordionsAdmin(false)" style="padding: 6px 12px; background: #64748b; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">▲ Tout replier</button>
+                            <button onclick="deconnexionAdmin()" style="padding: 6px 12px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Se déconnecter</button>
                         </div>
                     </div>
-                    <!-- GESTION ET AJOUT DE NOUVEAUX PROGRAMMES OFFERTS -->
-                    <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 20px;">
-                        <h4 style="color: #2980b9;">📚 Ajout d'un Nouveau Programme Offert</h4>
-                        <p style="font-size: 13px; color: #666;">Publiez un nouveau programme ou une nouvelle filière qui s'affichera automatiquement sur la page publique.</p>
-                        <div style="display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px;">
-                            <input type="text" id="adminTitreProgramme" placeholder="Intitulé du programme (ex: Master en Éducation - 2 ans)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+
+                    <!-- 1. BOÎTE AUX LETTRES DIRECTE AUX ÉTUDIANTS -->
+                    <div class="admin-accordion-card">
+                        <div class="admin-accordion-header" onclick="basculerAccordionAdmin('acc_lettres')">
+                            <h4 class="admin-accordion-title" style="color: #004080;">✉️ Boîte aux Lettres — Envoyer un Message Direct à un Étudiant</h4>
+                            <span id="fleche_acc_lettres" class="admin-accordion-arrow">▼ Dérouler</span>
                         </div>
-                        <div style="margin-bottom: 10px;">
-                            <textarea id="adminDescProgramme" placeholder="Description détaillée du programme..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; height: 60px; font-family: 'Poppins', sans-serif; box-sizing: border-box;"></textarea>
-                        </div>
-                        <button onclick="creerProgramme()" style="padding: 10px 20px; background: #2980b9; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Publier le programme</button>
-                        <div style="margin-top: 15px; overflow-x: auto;">
-                            <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
-                                <thead>
-                                    <tr style="background: #f1f1f1; text-align: left;">
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Intitulé</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Description</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="adminTableProgrammes"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <!-- Enregistrement Étudiant -->
-                    <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 20px;">
-                        <h4 style="color: #004080;">Registre Officiel des Étudiants Admis</h4>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-                            <input type="text" id="adminNom" placeholder="Nom complet" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                            <input type="text" id="adminCode" placeholder="Matricule (ex: hepp-2026-001)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                        </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-                            <input type="email" id="adminEmail" placeholder="Adresse e-mail" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                            <input type="text" id="adminTel" placeholder="Téléphone" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                        </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-                            <input type="text" id="adminNifCin" placeholder="NIF / CIN" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                            <select id="adminFiliere" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: white;">
-                                <option value="Double Diplôme Admin & Gestion">Double Diplôme Admin & Gestion</option>
-                                <option value="Licence en Sciences de l'Éducation">Licence en Sciences de l'Éducation</option>
-                                <option value="Séminaire / Formation Ponctuelle">Séminaire / Formation Ponctuelle</option>
-                            </select>
-                        </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-                            <input type="number" id="adminVersement" placeholder="Montant versé" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                            <input type="number" id="adminBalance" placeholder="Balance restante" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                            <select id="adminEtatEtude" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: white; box-sizing: border-box;">
-                                <option value="En cours">Études En cours</option>
-                                <option value="Achevé">Études Achevé(es)</option>
-                            </select>
-                        </div>
-                        <button onclick="ajouterEtudiantComplet()" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Enregistrer dans le Cloud</button>
-                    </div>
-                    <!-- Tableau récapitulatif étudiants & Ajustement Financier -->
-                    <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #ddd; overflow-x: auto; margin-bottom: 20px;">
-                        <h4>Étudiants Admis & Ajustement Financier (<span id="totalEtudiantsCount">0</span>)</h4>
-                        <p style="font-size: 13px; color: #666;">Modifiez directement les versements ou la balance et cliquez sur "Mettre à jour" pour impacter le dossier financier de l'étudiant.</p>
-                        <table style="width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 13.5px;">
-                            <thead>
-                                <tr style="background: #f1f1f1; text-align: left;">
-                                    <th style="padding: 8px; border: 1px solid #ddd;">Matricule / Nom / État</th>
-                                    <th style="padding: 8px; border: 1px solid #ddd;">Contact</th>
-                                    <th style="padding: 8px; border: 1px solid #ddd;">NIF / CIN</th>
-                                    <th style="padding: 8px; border: 1px solid #ddd;">Finances (Versé / Reste)</th>
-                                    <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="listeEtudiantsCompletTable"></tbody>
-                        </table>
-                    </div>
-                    <!-- REGISTRE DES ANCIENS ÉTUDIANTS (ARCHIVES) -->
-                    <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 20px;">
-                        <h4 style="color: #7f8c8d;">🏛️ Dossier des Anciens Étudiants (Archives)</h4>
-                        <p style="font-size: 13px; color: #666;">Enregistrez ici les informations des anciens étudiants avec les mêmes critères (Nom, Matricule, Email, Téléphone, NIF/CIN, Filière, Historique financier). Ils peuvent se connecter avec leur matricule et télécharger leur badge.</p>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-                            <input type="text" id="ancienNom" placeholder="Nom complet" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                            <input type="text" id="ancienCode" placeholder="Matricule (ex: hepp-2022-015)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                        </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-                            <input type="email" id="ancienEmail" placeholder="Adresse e-mail" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                            <input type="text" id="ancienTel" placeholder="Téléphone" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                        </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-                            <input type="text" id="ancienNifCin" placeholder="NIF / CIN" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                            <select id="ancienFiliere" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: white;">
-                                <option value="Double Diplôme Admin & Gestion">Double Diplôme Admin & Gestion</option>
-                                <option value="Licence en Sciences de l'Éducation">Licence en Sciences de l'Éducation</option>
-                                <option value="Séminaire / Formation Ponctuelle">Séminaire / Formation Ponctuelle</option>
-                            </select>
-                        </div>
-                        <button onclick="ajouterAncienEtudiant()" style="padding: 10px 20px; background: #7f8c8d; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Archiver l'ancien étudiant</button>
-                        <div style="margin-top: 15px; overflow-x: auto;">
-                            <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
-                                <thead>
-                                    <tr style="background: #f1f1f1; text-align: left;">
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Matricule / Nom</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Contact</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Filière / Année</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="listeAnciensEtudiantsTable"></tbody>
-                            </table>
+                        <div id="acc_lettres" class="admin-accordion-body">
+                            <p style="font-size: 13px; color: #666; margin-top: 0;">Adressez un message ciblé directement dans la boîte aux lettres d'un étudiant actuel ou d'un ancien étudiant.</p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <select id="selectDestinataireMessage" onchange="synchroniserMatriculeDestinataire()" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: white; box-sizing: border-box;">
+                                    <option value="">-- Sélectionner un étudiant ou ancien étudiant --</option>
+                                </select>
+                                <input type="text" id="destinataireMatriculeMessage" placeholder="Matricule du destinataire (ex: hepp-2026-001)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <input type="text" id="objetMessageEtudiant" placeholder="Objet du message (ex: Convocation, Rappel administratif, Information...)" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                            </div>
+                            <div style="margin-bottom: 12px;">
+                                <textarea id="corpsMessageEtudiant" placeholder="Rédigez votre message à l'intention de l'étudiant..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; height: 75px; font-family: 'Poppins', sans-serif; box-sizing: border-box;"></textarea>
+                            </div>
+                            <button onclick="envoyerMessageDirectEtudiant()" style="padding: 10px 20px; background: #004080; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">📨 Envoyer dans la boîte aux lettres</button>
+                            <div style="margin-top: 15px; overflow-x: auto;">
+                                <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                                    <thead>
+                                        <tr style="background: #f1f1f1; text-align: left;">
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Destinataire (Matricule)</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Objet & Message</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Date / Statut</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminTableMessagesEnvoyes"></tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
-                    <!-- GESTION DES SÉMINAIRES & FORMATIONS PONCTUELLES -->
-                    <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 20px;">
-                        <h4 style="color: #e67e22;">🌟 Gestion des Séminaires et Formations Ponctuelles</h4>
-                        <p style="font-size: 13px; color: #666;">Publiez de nouveaux séminaires ou formations offerts en dehors du cursus régulier.</p>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-                            <input type="text" id="adminTitreSeminaire" placeholder="Intitulé du séminaire" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                            <input type="text" id="adminDateSeminaire" placeholder="Date / Durée (ex: 15 Mars 2026 - 2 jours)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+
+                    <!-- 2. GESTION ET AJOUT DE NOUVEAUX PROGRAMMES OFFERTS -->
+                    <div class="admin-accordion-card">
+                        <div class="admin-accordion-header" onclick="basculerAccordionAdmin('acc_programmes')">
+                            <h4 class="admin-accordion-title" style="color: #2980b9;">📚 Ajout & Gestion des Programmes Offerts</h4>
+                            <span id="fleche_acc_programmes" class="admin-accordion-arrow">▼ Dérouler</span>
                         </div>
-                        <div style="margin-bottom: 10px;">
-                            <textarea id="adminDescSeminaire" placeholder="Description du séminaire..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; height: 60px; font-family: 'Poppins', sans-serif; box-sizing: border-box;"></textarea>
-                        </div>
-                        <button onclick="creerSeminaire()" style="padding: 10px 20px; background: #e67e22; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Publier le séminaire</button>
-                        <div style="margin-top: 15px; overflow-x: auto;">
-                            <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
-                                <thead>
-                                    <tr style="background: #f1f1f1; text-align: left;">
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Intitulé</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Date & Description</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="adminTableSeminaires"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <!-- TÉLÉVERSEMENT DES CERTIFICATS & DIPLÔMES -->
-                    <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 20px;">
-                        <h4 style="color: #27ae60;">🎓 Téléversement de Certificats & Diplômes PDF</h4>
-                        <p style="font-size: 13px; color: #666;">Attribuez et téléversez le certificat ou diplôme officiel en PDF pour un étudiant spécifique. Il sera immédiatement disponible dans son espace.</p>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-                            <select id="selectEtudiantCertificat" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: white;">
-                                <option value="">Sélectionner un étudiant...</option>
-                            </select>
-                            <input type="text" id="adminTitreCertificat" placeholder="Titre du diplôme (ex: Diplôme en Administration Scolaire)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                        </div>
-                        <div style="margin-bottom: 15px;">
-                            <input type="file" id="adminFichierCertificat" accept=".pdf" style="padding: 6px; border: 1px solid #ccc; border-radius: 4px; width: 100%; background: #f9f9f9; box-sizing: border-box;">
-                        </div>
-                        <button onclick="ajouterCertificatEtudiant()" style="padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Téléverser et Publier le Diplôme</button>
-                        <div style="margin-top: 15px; overflow-x: auto;">
-                            <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
-                                <thead>
-                                    <tr style="background: #f1f1f1; text-align: left;">
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Étudiant (Matricule)</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Intitulé du Diplôme</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Fichier</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="adminTableCertificats"></tbody>
-                            </table>
+                        <div id="acc_programmes" class="admin-accordion-body">
+                            <p style="font-size: 13px; color: #666; margin-top: 0;">Publiez un nouveau programme ou une nouvelle filière qui s'affichera automatiquement sur la page publique.</p>
+                            <div style="display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px;">
+                                <input type="text" id="adminTitreProgramme" placeholder="Intitulé du programme (ex: Master en Éducation - 2 ans)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <textarea id="adminDescProgramme" placeholder="Description détaillée du programme..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; height: 60px; font-family: 'Poppins', sans-serif; box-sizing: border-box;"></textarea>
+                            </div>
+                            <button onclick="creerProgramme()" style="padding: 10px 20px; background: #2980b9; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Publier le programme</button>
+                            <div style="margin-top: 15px; overflow-x: auto;">
+                                <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
+                                    <thead>
+                                        <tr style="background: #f1f1f1; text-align: left;">
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Intitulé</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Description</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminTableProgrammes"></tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
-                    <!-- CRÉATION ET GESTION DES DOSSIERS DE COURS -->
-                    <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 20px;">
-                        <h4 style="color: #004080;">📂 Création d'un Dossier de Cours (Cloud)</h4>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-                            <input type="text" id="adminTitreCours" placeholder="Titre du cours (ex: Administration Scolaire - Module 1)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                            <select id="adminProgrammeCours" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: white;">
-                                <option value="Double Diplôme Admin & Gestion">Double Diplôme Admin & Gestion</option>
-                                <option value="Licence en Sciences de l'Éducation">Licence en Sciences de l'Éducation</option>
-                                <option value="Séminaire / Formation Ponctuelle">Séminaire / Formation Ponctuelle</option>
-                            </select>
+
+                    <!-- 3. FORMULAIRE PARTAGÉ : ENREGISTREMENT / MODIFICATION ÉTUDIANTS & ANCIENS ÉTUDIANTS -->
+                    <div class="admin-accordion-card">
+                        <div class="admin-accordion-header" onclick="basculerAccordionAdmin('acc_formulaire_etudiant')">
+                            <h4 id="titreFormulaireEtudiantAcc" class="admin-accordion-title" style="color: #004080;">📝 Formulaire d'Enregistrement & Modification de Dossier Étudiant</h4>
+                            <span id="fleche_acc_formulaire_etudiant" class="admin-accordion-arrow">▼ Dérouler</span>
                         </div>
-                        <div style="margin-bottom: 10px;">
-                            <textarea id="adminDescriptionCours" placeholder="Description générale du cours..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; height: 60px; font-family: 'Poppins', sans-serif; box-sizing: border-box;"></textarea>
-                        </div>
-                        <button onclick="creerDossierCours()" style="padding: 10px 20px; background: #004080; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Créer le dossier de cours</button>
-                    </div>
-                    <!-- CONTRÔLE GLOBAL DES TRAVAUX & DEVOIRS PAR ÉTUDIANT ET PAR COURS -->
-                    <div style="background: white; padding: 20px; border-radius: 6px; border: 2px solid #1B365D; margin-bottom: 20px;">
-                        <h4 style="color: #1B365D; margin-top: 0;">📊 Contrôle Global du Travail par Étudiant & par Cours</h4>
-                        <p style="font-size: 13px; color: #666;">Suivez l'ensemble des devoirs soumis par chaque étudiant dans chaque cours et ajoutez une note ou un commentaire.</p>
-                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
-                            <select id="filtreCoursControle" onchange="chargerControleGlobalTravaux()" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: white; font-size: 13px;">
-                                <option value="TOUS">Tous les cours</option>
-                            </select>
-                            <input type="text" id="filtreEtudiantControle" oninput="chargerControleGlobalTravaux()" placeholder="Filtrer par nom ou matricule d'étudiant..." style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; flex: 1; min-width: 220px;">
-                            <button onclick="chargerControleGlobalTravaux()" class="btn-sm" style="background: #1B365D;">🔄 Actualiser</button>
-                        </div>
-                        <div style="overflow-x: auto;">
-                            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-                                <thead>
-                                    <tr style="background: #1B365D; color: white; text-align: left;">
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Étudiant (Matricule)</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Cours</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Devoir / Fichier / Date</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd;">Note / Retour Professeur</th>
-                                        <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="tableControleGlobalTravaux">
-                                    <tr><td colspan="5" style="padding: 12px; text-align: center; color: #666;">Connectez-vous pour charger les travaux.</td></tr>
-                                </tbody>
-                            </table>
+                        <div id="acc_formulaire_etudiant" class="admin-accordion-body">
+                            <p style="font-size: 13px; color: #666; margin-top: 0;">
+                                Si l'état est défini sur <strong>Achevé</strong>, le dossier est automatiquement archivé dans les <strong>Anciens Étudiants</strong>. Toute modification déclenche une notification par e-mail de la part du Secrétariat HEPP.
+                            </p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <input type="text" id="adminNom" placeholder="Nom complet" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                                <input type="text" id="adminCode" placeholder="Matricule (ex: hepp-2026-001)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <input type="email" id="adminEmail" placeholder="Adresse e-mail" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                                <input type="text" id="adminTel" placeholder="Téléphone" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <input type="text" id="adminNifCin" placeholder="NIF / CIN" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                                <select id="adminFiliere" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: white;">
+                                    <option value="Double Diplôme Admin & Gestion">Double Diplôme Admin & Gestion</option>
+                                    <option value="Licence en Sciences de l'Éducation">Licence en Sciences de l'Éducation</option>
+                                    <option value="Séminaire / Formation Ponctuelle">Séminaire / Formation Ponctuelle</option>
+                                </select>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+                                <input type="number" id="adminVersement" placeholder="Montant versé" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                                <input type="number" id="adminBalance" placeholder="Balance restante" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                                <select id="adminEtatEtude" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: white; box-sizing: border-box;">
+                                    <option value="En cours">Études En cours</option>
+                                    <option value="Achevé">Études Achevé(es) → Archivage auto</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button id="btnEnregistrerEtudiantForm" onclick="ajouterEtudiantComplet()" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Enregistrer dans le Cloud</button>
+                                <button type="button" onclick="nettoyerFormulaireEtudiant()" style="padding: 10px 16px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 13px;">Réinitialiser</button>
+                            </div>
                         </div>
                     </div>
-                    <!-- LISTE DES DOSSIERS DE COURS & AJOUT DE CONTENUS -->
-                    <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 20px;">
-                        <h4 style="color: #004080;">📚 Gestion des Documents & Devoirs par Cours</h4>
-                        <div id="adminListeDossiersCours" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;"></div>
-                    </div>
-                    <!-- GESTION DE LA BIBLIOTHÈQUE NUMÉRIQUE (CLOUD) -->
-                    <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 20px;">
-                        <h4 style="color: #004080;">📚 Gestion de la Bibliothèque Numérique</h4>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-                            <input type="text" id="adminTitreDoc" placeholder="Titre du livre/document" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
-                            <select id="adminCategorieDoc" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: white;">
-                                <option value="Supports de Cours">Supports de Cours</option>
-                                <option value="Manuels & Ouvrages">Manuels & Ouvrages</option>
-                                <option value="Règlements & Formulaires">Règlements & Formulaires</option>
-                            </select>
+
+                    <!-- 4. LISTE DES ÉTUDIANTS ADMIS (DÉROULANTE AU CLIC) -->
+                    <div class="admin-accordion-card">
+                        <div class="admin-accordion-header" onclick="basculerAccordionAdmin('acc_etudiants_admis')">
+                            <h4 class="admin-accordion-title" style="color: #1B365D;">🎓 Étudiants Admis & Suivi (<span id="totalEtudiantsCount">0</span>)</h4>
+                            <span id="fleche_acc_etudiants_admis" class="admin-accordion-arrow">▼ Dérouler</span>
                         </div>
-                        <div style="margin-bottom: 15px;">
-                            <input type="file" id="adminFichierDoc" style="padding: 6px; border: 1px solid #ccc; border-radius: 4px; width: 100%; background: #f9f9f9; box-sizing: border-box;">
+                        <div id="acc_etudiants_admis" class="admin-accordion-body">
+                            <p style="font-size: 13px; color: #666; margin-top: 0;">Cliquez sur une ligne ou sur les actions pour consulter ou modifier les informations de l'étudiant. Passer l'état sur <strong>Achevé</strong> archive automatiquement le dossier dans les Anciens Étudiants.</p>
+                            <div style="overflow-x: auto;">
+                                <table style="width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 13.5px;">
+                                    <thead>
+                                        <tr style="background: #f1f1f1; text-align: left;">
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Matricule / Nom / État</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Contact</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">NIF / CIN</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Finances & État (Versé / Reste)</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="listeEtudiantsCompletTable"></tbody>
+                                </table>
+                            </div>
                         </div>
-                        <button onclick="ajouterDocumentBibliotheque()" style="padding: 10px 20px; background: #004080; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Publier le document</button>
                     </div>
-                    <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 20px; overflow-x: auto;">
-                        <h4>Documents de la Bibliothèque</h4>
-                        <table style="width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 14px;">
-                            <thead>
-                                <tr style="background: #f1f1f1; text-align: left;">
-                                    <th style="padding: 8px; border: 1px solid #ddd;">Titre</th>
-                                    <th style="padding: 8px; border: 1px solid #ddd;">Catégorie</th>
-                                    <th style="padding: 8px; border: 1px solid #ddd;">Fichier</th>
-                                    <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="adminTableDocuments"></tbody>
-                        </table>
+
+                    <!-- 5. CONTRÔLE GLOBAL & MODIFICATION DES ANCIENS ÉTUDIANTS (DÉROULANT AU CLIC) -->
+                    <div class="admin-accordion-card">
+                        <div class="admin-accordion-header" onclick="basculerAccordionAdmin('acc_anciens_etudiants')">
+                            <h4 class="admin-accordion-title" style="color: #475569;">🏛️ Contrôle Global & Dossiers des Anciens Étudiants (<span id="totalAnciensCount">0</span>)</h4>
+                            <span id="fleche_acc_anciens_etudiants" class="admin-accordion-arrow">▼ Dérouler</span>
+                        </div>
+                        <div id="acc_anciens_etudiants" class="admin-accordion-body">
+                            <p style="font-size: 13px; color: #666; margin-top: 0;">
+                                Les étudiants ayant achevé leur formation apparaissent ici automatiquement, ou vous pouvez en ajouter manuellement. Vous avez les mêmes outils de modification, mise à jour financière et suppression que pour les nouveaux étudiants.
+                            </p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <input type="text" id="ancienNom" placeholder="Nom complet" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                                <input type="text" id="ancienCode" placeholder="Matricule (ex: hepp-2022-015)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <input type="email" id="ancienEmail" placeholder="Adresse e-mail" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                                <input type="text" id="ancienTel" placeholder="Téléphone" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <input type="text" id="ancienNifCin" placeholder="NIF / CIN" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                                <select id="ancienFiliere" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: white;">
+                                    <option value="Double Diplôme Admin & Gestion">Double Diplôme Admin & Gestion</option>
+                                    <option value="Licence en Sciences de l'Éducation">Licence en Sciences de l'Éducation</option>
+                                    <option value="Séminaire / Formation Ponctuelle">Séminaire / Formation Ponctuelle</option>
+                                </select>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <input type="number" id="ancienVersement" placeholder="Montant versé (optionnel)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                                <input type="number" id="ancienBalance" placeholder="Balance restante (optionnel)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                            </div>
+                            <button onclick="ajouterAncienEtudiant()" style="padding: 10px 20px; background: #475569; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Archiver l'ancien étudiant</button>
+                            <div style="margin-top: 15px; overflow-x: auto;">
+                                <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
+                                    <thead>
+                                        <tr style="background: #f1f1f1; text-align: left;">
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Matricule / Nom / État</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Contact</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">NIF / CIN & Filière</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Finances (Versé / Reste)</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="listeAnciensEtudiantsTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. GESTION DES SÉMINAIRES & FORMATIONS PONCTUELLES -->
+                    <div class="admin-accordion-card">
+                        <div class="admin-accordion-header" onclick="basculerAccordionAdmin('acc_seminaires')">
+                            <h4 class="admin-accordion-title" style="color: #e67e22;">🌟 Gestion des Séminaires et Formations Ponctuelles</h4>
+                            <span id="fleche_acc_seminaires" class="admin-accordion-arrow">▼ Dérouler</span>
+                        </div>
+                        <div id="acc_seminaires" class="admin-accordion-body">
+                            <p style="font-size: 13px; color: #666; margin-top: 0;">Publiez de nouveaux séminaires ou formations offerts en dehors du cursus régulier.</p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <input type="text" id="adminTitreSeminaire" placeholder="Intitulé du séminaire" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                                <input type="text" id="adminDateSeminaire" placeholder="Date / Durée (ex: 15 Mars 2026 - 2 jours)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <textarea id="adminDescSeminaire" placeholder="Description du séminaire..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; height: 60px; font-family: 'Poppins', sans-serif; box-sizing: border-box;"></textarea>
+                            </div>
+                            <button onclick="creerSeminaire()" style="padding: 10px 20px; background: #e67e22; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Publier le séminaire</button>
+                            <div style="margin-top: 15px; overflow-x: auto;">
+                                <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
+                                    <thead>
+                                        <tr style="background: #f1f1f1; text-align: left;">
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Intitulé</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Date & Description</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminTableSeminaires"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. TÉLÉVERSEMENT DES CERTIFICATS & DIPLÔMES -->
+                    <div class="admin-accordion-card">
+                        <div class="admin-accordion-header" onclick="basculerAccordionAdmin('acc_certificats')">
+                            <h4 class="admin-accordion-title" style="color: #27ae60;">🎓 Téléversement de Certificats & Diplômes PDF</h4>
+                            <span id="fleche_acc_certificats" class="admin-accordion-arrow">▼ Dérouler</span>
+                        </div>
+                        <div id="acc_certificats" class="admin-accordion-body">
+                            <p style="font-size: 13px; color: #666; margin-top: 0;">Attribuez et téléversez le certificat ou diplôme officiel en PDF pour un étudiant spécifique. Il sera immédiatement disponible dans son espace.</p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <select id="selectEtudiantCertificat" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: white;">
+                                    <option value="">Sélectionner un étudiant...</option>
+                                </select>
+                                <input type="text" id="adminTitreCertificat" placeholder="Titre du diplôme (ex: Diplôme en Administration Scolaire)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <input type="file" id="adminFichierCertificat" accept=".pdf" style="padding: 6px; border: 1px solid #ccc; border-radius: 4px; width: 100%; background: #f9f9f9; box-sizing: border-box;">
+                            </div>
+                            <button onclick="ajouterCertificatEtudiant()" style="padding: 10px 20px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Téléverser et Publier le Diplôme</button>
+                            <div style="margin-top: 15px; overflow-x: auto;">
+                                <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
+                                    <thead>
+                                        <tr style="background: #f1f1f1; text-align: left;">
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Étudiant (Matricule)</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Intitulé du Diplôme</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Fichier</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminTableCertificats"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8. CRÉATION ET GESTION DES DOSSIERS DE COURS -->
+                    <div class="admin-accordion-card">
+                        <div class="admin-accordion-header" onclick="basculerAccordionAdmin('acc_creer_cours')">
+                            <h4 class="admin-accordion-title" style="color: #004080;">📂 Création d'un Dossier de Cours (Cloud)</h4>
+                            <span id="fleche_acc_creer_cours" class="admin-accordion-arrow">▼ Dérouler</span>
+                        </div>
+                        <div id="acc_creer_cours" class="admin-accordion-body">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <input type="text" id="adminTitreCours" placeholder="Titre du cours (ex: Administration Scolaire - Module 1)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                                <select id="adminProgrammeCours" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: white;">
+                                    <option value="Double Diplôme Admin & Gestion">Double Diplôme Admin & Gestion</option>
+                                    <option value="Licence en Sciences de l'Éducation">Licence en Sciences de l'Éducation</option>
+                                    <option value="Séminaire / Formation Ponctuelle">Séminaire / Formation Ponctuelle</option>
+                                </select>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <textarea id="adminDescriptionCours" placeholder="Description générale du cours..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; height: 60px; font-family: 'Poppins', sans-serif; box-sizing: border-box;"></textarea>
+                            </div>
+                            <button onclick="creerDossierCours()" style="padding: 10px 20px; background: #004080; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Créer le dossier de cours</button>
+                        </div>
+                    </div>
+
+                    <!-- 9. CONTRÔLE GLOBAL DES TRAVAUX & DEVOIRS PAR ÉTUDIANT ET PAR COURS -->
+                    <div class="admin-accordion-card">
+                        <div class="admin-accordion-header" onclick="basculerAccordionAdmin('acc_controle_travaux')">
+                            <h4 class="admin-accordion-title" style="color: #1B365D;">📊 Contrôle Global du Travail par Étudiant & par Cours</h4>
+                            <span id="fleche_acc_controle_travaux" class="admin-accordion-arrow">▼ Dérouler</span>
+                        </div>
+                        <div id="acc_controle_travaux" class="admin-accordion-body">
+                            <p style="font-size: 13px; color: #666; margin-top: 0;">Suivez l'ensemble des devoirs soumis par chaque étudiant dans chaque cours et ajoutez une note ou un commentaire.</p>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+                                <select id="filtreCoursControle" onchange="chargerControleGlobalTravaux()" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: white; font-size: 13px;">
+                                    <option value="TOUS">Tous les cours</option>
+                                </select>
+                                <input type="text" id="filtreEtudiantControle" oninput="chargerControleGlobalTravaux()" placeholder="Filtrer par nom ou matricule d'étudiant..." style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; flex: 1; min-width: 220px;">
+                                <button onclick="chargerControleGlobalTravaux()" class="btn-sm" style="background: #1B365D;">🔄 Actualiser</button>
+                            </div>
+                            <div style="overflow-x: auto;">
+                                <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                                    <thead>
+                                        <tr style="background: #1B365D; color: white; text-align: left;">
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Étudiant (Matricule)</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Cours</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Devoir / Fichier / Date</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Note / Retour Professeur</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tableControleGlobalTravaux">
+                                        <tr><td colspan="5" style="padding: 12px; text-align: center; color: #666;">Connectez-vous pour charger les travaux.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 10. LISTE DES DOSSIERS DE COURS & AJOUT DE CONTENUS -->
+                    <div class="admin-accordion-card">
+                        <div class="admin-accordion-header" onclick="basculerAccordionAdmin('acc_liste_cours')">
+                            <h4 class="admin-accordion-title" style="color: #004080;">📚 Gestion des Documents & Devoirs par Cours</h4>
+                            <span id="fleche_acc_liste_cours" class="admin-accordion-arrow">▼ Dérouler</span>
+                        </div>
+                        <div id="acc_liste_cours" class="admin-accordion-body">
+                            <div id="adminListeDossiersCours" style="display: flex; flex-direction: column; gap: 15px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- 11. GESTION DE LA BIBLIOTHÈQUE NUMÉRIQUE (CLOUD) -->
+                    <div class="admin-accordion-card">
+                        <div class="admin-accordion-header" onclick="basculerAccordionAdmin('acc_bibliotheque')">
+                            <h4 class="admin-accordion-title" style="color: #004080;">📖 Gestion de la Bibliothèque Numérique</h4>
+                            <span id="fleche_acc_bibliotheque" class="admin-accordion-arrow">▼ Dérouler</span>
+                        </div>
+                        <div id="acc_bibliotheque" class="admin-accordion-body">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <input type="text" id="adminTitreDoc" placeholder="Titre du livre/document" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                                <select id="adminCategorieDoc" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: white;">
+                                    <option value="Supports de Cours">Supports de Cours</option>
+                                    <option value="Manuels & Ouvrages">Manuels & Ouvrages</option>
+                                    <option value="Règlements & Formulaires">Règlements & Formulaires</option>
+                                </select>
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <input type="file" id="adminFichierDoc" style="padding: 6px; border: 1px solid #ccc; border-radius: 4px; width: 100%; background: #f9f9f9; box-sizing: border-box;">
+                            </div>
+                            <button onclick="ajouterDocumentBibliotheque()" style="padding: 10px 20px; background: #004080; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Publier le document</button>
+
+                            <div style="margin-top: 20px; overflow-x: auto;">
+                                <h5 style="margin: 0 0 10px 0; color: #004080;">Documents de la Bibliothèque</h5>
+                                <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                                    <thead>
+                                        <tr style="background: #f1f1f1; text-align: left;">
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Titre</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Catégorie</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd;">Fichier</th>
+                                            <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminTableDocuments"></tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -913,6 +1055,7 @@
                 </div>
             </div>
         </div>
+
         <!-- ================= SECTION 7 : CONTACT (Isolé) ================= -->
         <div id="sec-contact" class="site-section">
             <div class="panel-section" style="margin-top: 0;">
@@ -926,12 +1069,14 @@
             </div>
         </div>
     </div>
+
     <!-- Pied de page -->
     <footer>
         <p><strong>Hautes Études des Pratiques Pédagogiques (HEPP)</strong> — Fondée en Mars 2010</p>
         <p>Port-au-Prince, Haïti | Contact: secrétariat.hepp@gmail.com | (+509) 4647-5772</p>
         <p>© 2026 HEPP. Tous droits réservés.</p>
     </footer>
+
     <!-- Scripts JavaScript -->
     <script>
         // CONFIGURATION FIREBASE CLOUD
@@ -943,8 +1088,103 @@
         }
         const db = firebase.database();
         const MOT_DE_PASSE_ADMIN = "HeppAdmin#2026$Secure!";
+
+        // Endpoint de notification e-mail (ex: Formspree / EmailJS / webhook)
+        // Si laissé vide, un lien mailto: pré-rempli de la part du Secrétariat HEPP s'ouvrira en secours
+        const EMAIL_NOTIFICATION_ENDPOINT = "";
+
         let etudiantConnecte = null;
         let registreFichiersVirtuels = {};
+        let etiquetteCleModificationCourante = null;
+        let typeModificationCourante = "admis"; // "admis" ou "ancien"
+
+        // --- DÉROULEMENT AU CLIC DANS L'ADMINISTRATION ---
+        function basculerAccordionAdmin(idCorps, forcerEtat = null) {
+            const corps = document.getElementById(idCorps);
+            const fleche = document.getElementById("fleche_" + idCorps);
+            if (!corps) return;
+            const ouvrir = (forcerEtat !== null) ? forcerEtat : !corps.classList.contains("open");
+            if (ouvrir) {
+                corps.classList.add("open");
+                if (fleche) fleche.innerText = "▲ Replier";
+            } else {
+                corps.classList.remove("open");
+                if (fleche) fleche.innerText = "▼ Dérouler";
+            }
+        }
+
+        function toutBasculerAccordionsAdmin(ouvrir) {
+            document.querySelectorAll(".admin-accordion-body").forEach(corps => {
+                basculerAccordionAdmin(corps.id, ouvrir);
+            });
+        }
+
+        // --- NOTIFICATION PAR E-MAIL DE LA PART DU SECRÉTARIAT DE HEPP ---
+        function notifierEtudiantModificationEmail(etudiant, motifModification) {
+            if (!etudiant) return;
+            const destinataireEmail = (etudiant.email || "").trim();
+            const dateStr = new Date().toLocaleString('fr-FR');
+            const objet = `Secrétariat HEPP — Mise à jour de votre dossier (${etudiant.code || 'Étudiant'})`;
+            const corpsTexte = [
+                `Bonjour ${etudiant.nom || 'Étudiant(e)'},`,
+                ``,
+                `Le Secrétariat des Hautes Études des Pratiques Pédagogiques (HEPP) vous informe qu'une mise à jour a été apportée à votre dossier le ${dateStr}.`,
+                ``,
+                `Motif : ${motifModification}`,
+                `Matricule : ${etudiant.code || 'N/A'}`,
+                `Filière : ${etudiant.filiere || 'N/A'}`,
+                `État des études : ${etudiant.etatEtude || 'En cours'}`,
+                `Montant versé : ${etudiant.versement || '0'}`,
+                `Balance restante : ${etudiant.balance || '0'}`,
+                ``,
+                `Cordialement,`,
+                `Le Secrétariat — Hautes Études des Pratiques Pédagogiques (HEPP)`,
+                `Contact : secrétariat.hepp@gmail.com | (+509) 4647-5772`
+            ].join("\n");
+
+            // Enregistrement d'une copie dans la boîte aux lettres interne de l'étudiant
+            if (etudiant.code) {
+                db.ref("hepp_messages_etudiants").push({
+                    destinataireCode: etudiant.code,
+                    destinataireNom: etudiant.nom || etudiant.code,
+                    objet: objet,
+                    message: corpsTexte,
+                    expediteur: "Secrétariat HEPP (Notification E-mail)",
+                    date: dateStr,
+                    lu: false
+                });
+            }
+
+            if (!destinataireEmail) return;
+
+            if (EMAIL_NOTIFICATION_ENDPOINT && EMAIL_NOTIFICATION_ENDPOINT.startsWith("http")) {
+                fetch(EMAIL_NOTIFICATION_ENDPOINT, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        _subject: objet,
+                        email: destinataireEmail,
+                        to: destinataireEmail,
+                        expediteur: "Secrétariat HEPP <secrétariat.hepp@gmail.com>",
+                        etudiant_nom: etudiant.nom || "",
+                        matricule: etudiant.code || "",
+                        motif: motifModification,
+                        message: corpsTexte
+                    })
+                }).catch(() => {});
+            } else {
+                const mailtoUrl = `mailto:${encodeURIComponent(destinataireEmail)}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corpsTexte)}`;
+                const lienMail = document.createElement("a");
+                lienMail.href = mailtoUrl;
+                lienMail.style.display = "none";
+                document.body.appendChild(lienMail);
+                lienMail.click();
+                document.body.removeChild(lienMail);
+            }
+        }
 
         // --- UTILITAIRE BLOB POUR TÉLÉCHARGEMENTS FIABLES ---
         function telechargerDonneesBlob(nomFichier, dataUrl) {
@@ -1013,21 +1253,19 @@
                 });
             });
         }
+
         // --- GESTION DE LA NAVIGATION ---
         function basculerSection(nomSection) {
             try {
-                // Ferme le menu déroulant sur mobile après un clic
                 const dropdown = document.querySelector('.dropdown-content');
                 if (dropdown) {
                     dropdown.style.display = 'none';
                     setTimeout(() => { dropdown.style.display = ''; }, 150);
                 }
-                // Masque toutes les sections du site
                 document.querySelectorAll('.site-section').forEach(sec => {
                     sec.style.setProperty('display', 'none', 'important');
                     sec.classList.remove('active-section');
                 });
-                // Cible la section demandée
                 const cible = document.getElementById('sec-' + nomSection) || document.getElementById(nomSection);
                 if (cible) {
                     cible.style.setProperty('display', 'block', 'important');
@@ -1043,6 +1281,7 @@
                 console.error("Erreur navigation :", err);
             }
         }
+
         // --- 1. TÉLÉCHARGEMENT DU BADGE EN FORMAT JPEG (3x2 HD) ---
         function telechargerBadgeJPEG() {
             genererCanvasBadge((canvas) => {
@@ -1058,6 +1297,7 @@
                 document.body.removeChild(link);
             });
         }
+
         // --- 2. TÉLÉCHARGEMENT DU BADGE EN FORMAT PDF (Format Badge 3x2 pouces / 76.2 x 50.8 mm) ---
         function telechargerBadgePDF() {
             genererCanvasBadge((canvas) => {
@@ -1078,6 +1318,7 @@
                 pdf.save(`Badge_Etudiant_${matricule}.pdf`);
             });
         }
+
         // --- 3. GÉNÉRATION DU CANVAS (Format 3x2 proportionnel 900x600) ---
         function genererCanvasBadge(callback) {
             const nom = document.getElementById("badgeNom")?.innerText || "Etudiant";
@@ -1190,6 +1431,7 @@
                 callback(canvas);
             });
         }
+
         // --- CONNEXION ADMINISTRATEUR ---
         function verifierAdmin() {
             const inputElement = document.getElementById("adminPasswordInput");
@@ -1220,6 +1462,7 @@
             document.getElementById("adminLoginBox").style.display = "block";
             document.getElementById("adminPasswordInput").value = "";
         }
+
         // --- ESPACE ÉTUDIANT (ADMIS + ANCIENS ÉTUDIANTS) ---
         function verifierAccesEtudiant() {
             const inputEl = document.getElementById("etudiantIdInput");
@@ -1407,7 +1650,7 @@
                 destinataireNom: nomDestinataire,
                 objet: objet,
                 message: message,
-                expediteur: "Administration HEPP",
+                expediteur: "Secrétariat HEPP",
                 date: new Date().toLocaleString('fr-FR'),
                 lu: false
             };
@@ -1507,7 +1750,7 @@
                             <strong style="color:#1B365D; font-size:15px;">📩 ${m.objet || 'Message de l’administration'}</strong>
                             <small style="color:#666;">${m.date || ''}</small>
                         </div>
-                        <div style="font-size:12px; color:#004080; margin-bottom:8px;">De : <strong>${m.expediteur || 'Administration HEPP'}</strong></div>
+                        <div style="font-size:12px; color:#004080; margin-bottom:8px;">De : <strong>${m.expediteur || 'Secrétariat HEPP'}</strong></div>
                         <p style="margin:0; color:#333; font-size:13.5px; line-height:1.6; white-space:pre-line;">${m.message || ''}</p>
                     `;
                     conteneur.appendChild(div);
@@ -1822,6 +2065,7 @@
                 }
             });
         }
+
         // --- CONTRÔLE GLOBAL DES TRAVAUX (ADMIN / PROFESSEURS) ---
         function chargerControleGlobalTravaux() {
             const tbody = document.getElementById("tableControleGlobalTravaux");
@@ -1903,57 +2147,120 @@
                 alert("Note / retour enregistré et visible par l'étudiant !");
             });
         }
-        // --- ADMINISTRATION ---
-        let etiquetteCleModificationCourante = null;
+
+        // --- ADMINISTRATION : ÉTUDIANTS ADMIS, ANCIENS ÉTUDIANTS & ARCHIVAGE AUTOMATIQUE ---
+        function archiverEtudiantAutomatiquement(dossierEtudiant, cleSourceAdmis) {
+            const dossierArchive = {
+                nom: dossierEtudiant.nom || "",
+                code: dossierEtudiant.code || "",
+                email: dossierEtudiant.email || "",
+                tel: dossierEtudiant.tel || "",
+                nifCin: dossierEtudiant.nifCin || "",
+                filiere: dossierEtudiant.filiere || "Double Diplôme Admin & Gestion",
+                versement: dossierEtudiant.versement || "0",
+                balance: dossierEtudiant.balance || "0",
+                etatEtude: "Achevé",
+                dateArchivage: new Date().toLocaleDateString('fr-FR'),
+                photoUrl: dossierEtudiant.photoUrl || ""
+            };
+
+            return db.ref("hepp_anciens_etudiants").push(dossierArchive).then(() => {
+                if (cleSourceAdmis) {
+                    return db.ref("hepp_etudiants_admis/" + cleSourceAdmis).remove();
+                }
+            }).then(() => {
+                chargerSelectDestinatairesMessages();
+                notifierEtudiantModificationEmail(
+                    dossierArchive,
+                    "Formation achevée : votre dossier a été automatiquement archivé dans le registre des Anciens Étudiants de la HEPP."
+                );
+            });
+        }
+
         function ajouterEtudiantComplet() {
-            const nom = document.getElementById("adminNom").value;
-            const code = document.getElementById("adminCode").value;
-            const email = document.getElementById("adminEmail").value;
-            const tel = document.getElementById("adminTel").value;
-            const nifCin = document.getElementById("adminNifCin").value;
+            const nom = document.getElementById("adminNom").value.trim();
+            const code = document.getElementById("adminCode").value.trim();
+            const email = document.getElementById("adminEmail").value.trim();
+            const tel = document.getElementById("adminTel").value.trim();
+            const nifCin = document.getElementById("adminNifCin").value.trim();
             const filiere = document.getElementById("adminFiliere").value;
             const versement = document.getElementById("adminVersement").value;
             const balance = document.getElementById("adminBalance").value;
             const etatEtude = document.getElementById("adminEtatEtude").value;
+
             if (!nom || !email || !code) {
-                alert("Veuillez remplir au moins le nom, le code et l'e-mail.");
+                alert("Veuillez remplir au moins le nom, le matricule et l'e-mail.");
                 return;
             }
+
             if (etiquetteCleModificationCourante) {
-                db.ref("hepp_etudiants_admis/" + etiquetteCleModificationCourante).once('value', (snapshot) => {
-                    let anciennePhoto = snapshot.val() ? snapshot.val().photoUrl || "" : "";
-                    
-                    const etudiantModifie = { 
-                        nom, code, email, tel, nifCin, filiere, 
-                        versement: versement || "0", 
-                        balance: balance || "0", 
-                        etatEtude: etatEtude || "En cours", 
-                        photoUrl: anciennePhoto 
+                const cheminCible = typeModificationCourante === "ancien" ? "hepp_anciens_etudiants" : "hepp_etudiants_admis";
+                db.ref(cheminCible + "/" + etiquetteCleModificationCourante).once('value', (snapshot) => {
+                    const existant = snapshot.val() || {};
+                    const anciennePhoto = existant.photoUrl || "";
+                    const dossierModifie = {
+                        nom,
+                        code,
+                        email,
+                        tel,
+                        nifCin,
+                        filiere,
+                        versement: versement !== "" ? versement : (existant.versement || "0"),
+                        balance: balance !== "" ? balance : (existant.balance || "0"),
+                        etatEtude: etatEtude || (typeModificationCourante === "ancien" ? "Achevé" : "En cours"),
+                        photoUrl: anciennePhoto
                     };
-                    
-                    db.ref("hepp_etudiants_admis/" + etiquetteCleModificationCourante).set(etudiantModifie, () => {
-                        nettoyerFormulaireEtudiant();
-                        chargerEtudiantsComplet();
-                        chargerSelectDestinatairesMessages();
-                        alert("Informations de l'étudiant mises à jour avec succès !");
-                    });
+
+                    if (typeModificationCourante === "admis" && dossierModifie.etatEtude === "Achevé") {
+                        archiverEtudiantAutomatiquement(dossierModifie, etiquetteCleModificationCourante).then(() => {
+                            nettoyerFormulaireEtudiant();
+                            alert("Formation achevée : l'étudiant a été automatiquement archivé comme Ancien Étudiant et notifié par le Secrétariat HEPP !");
+                        });
+                    } else {
+                        db.ref(cheminCible + "/" + etiquetteCleModificationCourante).set(dossierModifie, () => {
+                            chargerSelectDestinatairesMessages();
+                            notifierEtudiantModificationEmail(
+                                dossierModifie,
+                                "Modification de votre dossier administratif / académique par le Secrétariat HEPP."
+                            );
+                            nettoyerFormulaireEtudiant();
+                            alert("Informations mises à jour avec succès et notification envoyée à l'étudiant !");
+                        });
+                    }
                 });
             } else {
-                const nouvelEtudiant = { 
-                    nom, code, email, tel, nifCin, filiere, 
-                    versement: versement || "0", 
-                    balance: balance || "0", 
-                    etatEtude: etatEtude || "En cours", 
-                    photoUrl: "" 
+                const nouvelEtudiant = {
+                    nom,
+                    code,
+                    email,
+                    tel,
+                    nifCin,
+                    filiere,
+                    versement: versement || "0",
+                    balance: balance || "0",
+                    etatEtude: etatEtude || "En cours",
+                    photoUrl: ""
                 };
-                db.ref("hepp_etudiants_admis").push(nouvelEtudiant, () => {
-                    nettoyerFormulaireEtudiant();
-                    chargerEtudiantsComplet();
-                    chargerSelectDestinatairesMessages();
-                    alert("Étudiant enregistré et synchronisé dans le Cloud !");
-                });
+
+                if (nouvelEtudiant.etatEtude === "Achevé") {
+                    archiverEtudiantAutomatiquement(nouvelEtudiant, null).then(() => {
+                        nettoyerFormulaireEtudiant();
+                        alert("Dossier enregistré directement comme Ancien Étudiant (formation achevée) et notification envoyée !");
+                    });
+                } else {
+                    db.ref("hepp_etudiants_admis").push(nouvelEtudiant, () => {
+                        chargerSelectDestinatairesMessages();
+                        notifierEtudiantModificationEmail(
+                            nouvelEtudiant,
+                            "Création de votre dossier étudiant admis par le Secrétariat HEPP."
+                        );
+                        nettoyerFormulaireEtudiant();
+                        alert("Étudiant enregistré et synchronisé dans le Cloud !");
+                    });
+                }
             }
         }
+
         function nettoyerFormulaireEtudiant() {
             document.getElementById("adminNom").value = "";
             document.getElementById("adminCode").value = "";
@@ -1962,13 +2269,20 @@
             document.getElementById("adminNifCin").value = "";
             document.getElementById("adminVersement").value = "";
             document.getElementById("adminBalance").value = "";
+            document.getElementById("adminEtatEtude").value = "En cours";
             etiquetteCleModificationCourante = null;
-            const btnEnregistrer = document.querySelector("#adminDashboard button[onclick='ajouterEtudiantComplet()']");
+            typeModificationCourante = "admis";
+            const btnEnregistrer = document.getElementById("btnEnregistrerEtudiantForm");
             if (btnEnregistrer) {
                 btnEnregistrer.innerText = "Enregistrer dans le Cloud";
                 btnEnregistrer.style.background = "#28a745";
             }
+            const titreAcc = document.getElementById("titreFormulaireEtudiantAcc");
+            if (titreAcc) {
+                titreAcc.innerText = "📝 Formulaire d'Enregistrement & Modification de Dossier Étudiant";
+            }
         }
+
         function chargerEtudiantsComplet() {
             const tbody = document.getElementById("listeEtudiantsCompletTable");
             const countEl = document.getElementById("totalEtudiantsCount");
@@ -1979,23 +2293,29 @@
                 let keys = Object.keys(data);
                 if (countEl) countEl.innerText = keys.length;
                 if (keys.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="5" style="padding: 12px; text-align: center; color: #666; font-style: italic;">Aucun étudiant enregistré.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="5" style="padding: 12px; text-align: center; color: #666; font-style: italic;">Aucun étudiant admis en cours.</td></tr>`;
                     return;
                 }
                 keys.forEach(key => {
                     let et = data[key];
                     const tr = document.createElement("tr");
                     tr.innerHTML = `
-                        <td style="padding: 8px; border: 1px solid #ddd;"><strong>${et.code}</strong><br>${et.nom}<br><small style="color:#004080; font-weight:bold;">[${et.etatEtude || 'En cours'}]</small></td>
-                        <td style="padding: 8px; border: 1px solid #ddd;">${et.email}<br>${et.tel || ''}</td>
-                        <td style="padding: 8px; border: 1px solid #ddd;">${et.nifCin || 'N/A'}</td>
                         <td style="padding: 8px; border: 1px solid #ddd;">
-                          Versé: <input type="text" id="versement_${key}" value="${et.versement || 0}" style="width:70px; padding:3px;"><br>
-                          Reste: <input type="text" id="balance_${key}" value="${et.balance || 0}" style="width:70px; padding:3px; color:red;">
+                            <strong>${et.code}</strong><br>${et.nom}<br>
+                            <select id="etat_${key}" style="margin-top:4px; font-size:11px; padding:2px 4px; border-radius:3px; border:1px solid #004080; background:#f8fafc;">
+                                <option value="En cours" ${(et.etatEtude || 'En cours') === 'En cours' ? 'selected' : ''}>En cours</option>
+                                <option value="Achevé" ${et.etatEtude === 'Achevé' ? 'selected' : ''}>Achevé (Archiver)</option>
+                            </select>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${et.email}<br>${et.tel || ''}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${et.nifCin || 'N/A'}<br><small style="color:#666;">${et.filiere || ''}</small></td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">
+                          Versé: <input type="text" id="versement_${key}" value="${et.versement || 0}" style="width:75px; padding:3px;"><br>
+                          Reste: <input type="text" id="balance_${key}" value="${et.balance || 0}" style="width:75px; padding:3px; color:red;">
                         </td>
                         <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">
                             <button onclick="mettreAJourFinances('${key}')" style="padding: 5px 8px; background: #004080; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; margin-bottom: 3px;">Mettre à jour</button><br>
-                            <button onclick="preparerModificationEtudiant('${key}', '${encodeURIComponent(JSON.stringify(et))}')" style="padding: 5px 8px; background: #e67e22; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; margin-bottom: 3px;">Modifier</button><br>
+                            <button onclick="preparerModificationEtudiant('${key}', '${encodeURIComponent(JSON.stringify(et))}', 'admis')" style="padding: 5px 8px; background: #e67e22; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; margin-bottom: 3px;">Modifier</button><br>
                             <button onclick="supprimerEtudiant('${key}')" style="padding: 5px 8px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;">Retirer</button>
                         </td>
                     `;
@@ -2003,17 +2323,43 @@
                 });
             });
         }
+
         function mettreAJourFinances(key) {
             const nouveauVersement = document.getElementById(`versement_${key}`).value;
             const nouvelleBalance = document.getElementById(`balance_${key}`).value;
-            db.ref("hepp_etudiants_admis/" + key).update({
-                versement: nouveauVersement,
-                balance: nouvelleBalance
-            }, () => {
-                alert("Dossier financier mis à jour avec succès dans le Cloud !");
+            const nouvelEtat = document.getElementById(`etat_${key}`) ? document.getElementById(`etat_${key}`).value : "En cours";
+
+            db.ref("hepp_etudiants_admis/" + key).once('value', (snap) => {
+                const etActuel = snap.val();
+                if (!etActuel) return;
+                const dossierMaj = {
+                    ...etActuel,
+                    versement: nouveauVersement,
+                    balance: nouvelleBalance,
+                    etatEtude: nouvelEtat
+                };
+
+                if (nouvelEtat === "Achevé") {
+                    archiverEtudiantAutomatiquement(dossierMaj, key).then(() => {
+                        alert("Formation marquée comme achevée : l'étudiant a été automatiquement archivé comme Ancien Étudiant et notifié par le Secrétariat HEPP !");
+                    });
+                } else {
+                    db.ref("hepp_etudiants_admis/" + key).update({
+                        versement: nouveauVersement,
+                        balance: nouvelleBalance,
+                        etatEtude: nouvelEtat
+                    }, () => {
+                        notifierEtudiantModificationEmail(
+                            dossierMaj,
+                            "Mise à jour de votre situation financière / académique par le Secrétariat HEPP."
+                        );
+                        alert("Dossier financier mis à jour et notification envoyée à l'étudiant !");
+                    });
+                }
             });
         }
-        function preparerModificationEtudiant(key, etudiantJsonStr) {
+
+        function preparerModificationEtudiant(key, etudiantJsonStr, typeDossier = "admis") {
             const et = JSON.parse(decodeURIComponent(etudiantJsonStr));
             
             document.getElementById("adminNom").value = et.nom || "";
@@ -2024,78 +2370,152 @@
             document.getElementById("adminFiliere").value = et.filiere || "Double Diplôme Admin & Gestion";
             document.getElementById("adminVersement").value = et.versement || "";
             document.getElementById("adminBalance").value = et.balance || "";
-            document.getElementById("adminEtatEtude").value = et.etatEtude || "En cours";
+            document.getElementById("adminEtatEtude").value = et.etatEtude || (typeDossier === "ancien" ? "Achevé" : "En cours");
+
             etiquetteCleModificationCourante = key;
-            const btnEnregistrer = document.querySelector("#adminDashboard button[onclick='ajouterEtudiantComplet()']");
+            typeModificationCourante = typeDossier;
+
+            basculerAccordionAdmin("acc_formulaire_etudiant", true);
+
+            const titreAcc = document.getElementById("titreFormulaireEtudiantAcc");
+            if (titreAcc) {
+                titreAcc.innerText = typeDossier === "ancien"
+                    ? `📝 Modification du Dossier Ancien Étudiant : ${et.nom} (${et.code})`
+                    : `📝 Modification du Dossier Étudiant Admis : ${et.nom} (${et.code})`;
+            }
+
+            const btnEnregistrer = document.getElementById("btnEnregistrerEtudiantForm");
             if (btnEnregistrer) {
                 btnEnregistrer.innerText = "Enregistrer les modifications";
                 btnEnregistrer.style.background = "#e67e22";
             }
-            window.scrollTo({ top: document.getElementById("adminNom").offsetTop - 100, behavior: 'smooth' });
+            window.scrollTo({ top: document.getElementById("acc_formulaire_etudiant").offsetTop - 90, behavior: 'smooth' });
         }
+
         function supprimerEtudiant(key) {
             if (confirm("Voulez-vous retirer cet étudiant du Cloud ?")) {
                 db.ref("hepp_etudiants_admis/" + key).remove(() => {
+                    chargerSelectDestinatairesMessages();
                     alert("Étudiant retiré.");
                 });
             }
         }
+
         function ajouterAncienEtudiant() {
-            const nom = document.getElementById("ancienNom").value;
-            const code = document.getElementById("ancienCode").value;
-            const email = document.getElementById("ancienEmail").value;
-            const tel = document.getElementById("ancienTel").value;
-            const nifCin = document.getElementById("ancienNifCin").value;
+            const nom = document.getElementById("ancienNom").value.trim();
+            const code = document.getElementById("ancienCode").value.trim();
+            const email = document.getElementById("ancienEmail").value.trim();
+            const tel = document.getElementById("ancienTel").value.trim();
+            const nifCin = document.getElementById("ancienNifCin").value.trim();
             const filiere = document.getElementById("ancienFiliere").value;
+            const versement = document.getElementById("ancienVersement").value || "0";
+            const balance = document.getElementById("ancienBalance").value || "0";
+
             if (!nom || !code || !email) {
                 alert("Veuillez remplir les champs obligatoires (Nom, Matricule, Email).");
                 return;
             }
-            const ancien = { nom, code, email, tel, nifCin, filiere, photoUrl: "" };
+            const ancien = {
+                nom,
+                code,
+                email,
+                tel,
+                nifCin,
+                filiere,
+                versement,
+                balance,
+                etatEtude: "Achevé",
+                photoUrl: ""
+            };
             db.ref("hepp_anciens_etudiants").push(ancien, () => {
                 document.getElementById("ancienNom").value = "";
                 document.getElementById("ancienCode").value = "";
                 document.getElementById("ancienEmail").value = "";
                 document.getElementById("ancienTel").value = "";
                 document.getElementById("ancienNifCin").value = "";
+                document.getElementById("ancienVersement").value = "";
+                document.getElementById("ancienBalance").value = "";
                 chargerAnciensEtudiants();
                 chargerSelectDestinatairesMessages();
+                notifierEtudiantModificationEmail(
+                    ancien,
+                    "Inscription de votre dossier dans le registre des Anciens Étudiants par le Secrétariat HEPP."
+                );
                 alert("Ancien étudiant archivé avec succès dans le Cloud !");
             });
         }
+
         function chargerAnciensEtudiants() {
             const tbody = document.getElementById("listeAnciensEtudiantsTable");
+            const countAnciensEl = document.getElementById("totalAnciensCount");
             if (!tbody) return;
             db.ref("hepp_anciens_etudiants").on('value', (snapshot) => {
                 const data = snapshot.val() || {};
                 tbody.innerHTML = "";
                 let keys = Object.keys(data);
+                if (countAnciensEl) countAnciensEl.innerText = keys.length;
                 if (keys.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="4" style="padding: 10px; text-align: center; color: #666; font-style: italic;">Aucun ancien étudiant archivé.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="5" style="padding: 10px; text-align: center; color: #666; font-style: italic;">Aucun ancien étudiant archivé.</td></tr>`;
                     return;
                 }
                 keys.forEach(key => {
                     let anc = data[key];
                     const tr = document.createElement("tr");
                     tr.innerHTML = `
-                        <td style="padding: 8px; border: 1px solid #ddd;"><strong>${anc.code}</strong><br>${anc.nom}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">
+                            <strong>${anc.code}</strong><br>${anc.nom}<br>
+                            <small style="color:#27ae60; font-weight:bold;">[${anc.etatEtude || 'Achevé'}]</small>
+                        </td>
                         <td style="padding: 8px; border: 1px solid #ddd;">${anc.email}<br>${anc.tel || ''}</td>
-                        <td style="padding: 8px; border: 1px solid #ddd;">${anc.filiere}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">NIF/CIN : ${anc.nifCin || 'N/A'}<br><small style="color:#555;">${anc.filiere || ''}</small></td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">
+                            Versé: <input type="text" id="anc_versement_${key}" value="${anc.versement || 0}" style="width:75px; padding:3px;"><br>
+                            Reste: <input type="text" id="anc_balance_${key}" value="${anc.balance || 0}" style="width:75px; padding:3px; color:red;">
+                        </td>
                         <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">
-                            <button onclick="supprimerAncienEtudiant('${key}')" style="padding: 4px 8px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 11px;">Supprimer</button>
+                            <button onclick="mettreAJourFinancesAncien('${key}')" style="padding: 5px 8px; background: #004080; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; margin-bottom: 3px;">Mettre à jour</button><br>
+                            <button onclick="preparerModificationEtudiant('${key}', '${encodeURIComponent(JSON.stringify(anc))}', 'ancien')" style="padding: 5px 8px; background: #e67e22; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; margin-bottom: 3px;">Modifier</button><br>
+                            <button onclick="supprimerAncienEtudiant('${key}')" style="padding: 5px 8px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;">Retirer</button>
                         </td>
                     `;
                     tbody.appendChild(tr);
                 });
             });
         }
+
+        function mettreAJourFinancesAncien(key) {
+            const nouveauVersement = document.getElementById(`anc_versement_${key}`).value;
+            const nouvelleBalance = document.getElementById(`anc_balance_${key}`).value;
+            db.ref("hepp_anciens_etudiants/" + key).once('value', (snap) => {
+                const ancActuel = snap.val();
+                if (!ancActuel) return;
+                const dossierMaj = {
+                    ...ancActuel,
+                    versement: nouveauVersement,
+                    balance: nouvelleBalance
+                };
+                db.ref("hepp_anciens_etudiants/" + key).update({
+                    versement: nouveauVersement,
+                    balance: nouvelleBalance
+                }, () => {
+                    notifierEtudiantModificationEmail(
+                        dossierMaj,
+                        "Mise à jour de votre dossier financier d'ancien(ne) étudiant(e) par le Secrétariat HEPP."
+                    );
+                    alert("Dossier de l'ancien étudiant mis à jour et notification envoyée !");
+                });
+            });
+        }
+
         function supprimerAncienEtudiant(key) {
             if (confirm("Supprimer cet ancien étudiant des archives ?")) {
                 db.ref("hepp_anciens_etudiants/" + key).remove(() => {
+                    chargerSelectDestinatairesMessages();
                     alert("Archive supprimée.");
                 });
             }
         }
+
         function creerSeminaire() {
             const titre = document.getElementById("adminTitreSeminaire").value.trim();
             const date = document.getElementById("adminDateSeminaire").value.trim();
@@ -2148,13 +2568,23 @@
         function chargerAdminSelectEtudiantsCertificats() {
             const select = document.getElementById("selectEtudiantCertificat");
             if (!select) return;
-            db.ref("hepp_etudiants_admis").once('value', (snapshot) => {
-                const data = snapshot.val() || {};
+            Promise.all([
+                db.ref("hepp_etudiants_admis").once('value'),
+                db.ref("hepp_anciens_etudiants").once('value')
+            ]).then(([snapAdmis, snapAnciens]) => {
+                const dataAdmis = snapAdmis.val() || {};
+                const dataAnciens = snapAnciens.val() || {};
                 select.innerHTML = '<option value="">Sélectionner un étudiant...</option>';
-                Object.values(data).forEach(et => {
+                Object.values(dataAdmis).forEach(et => {
                     const opt = document.createElement("option");
                     opt.value = et.code;
-                    opt.textContent = `${et.nom} (${et.code})`;
+                    opt.textContent = `[Admis] ${et.nom} (${et.code})`;
+                    select.appendChild(opt);
+                });
+                Object.values(dataAnciens).forEach(anc => {
+                    const opt = document.createElement("option");
+                    opt.value = anc.code;
+                    opt.textContent = `[Ancien] ${anc.nom} (${anc.code})`;
                     select.appendChild(opt);
                 });
             });
@@ -2515,6 +2945,7 @@
                 conteneur.innerHTML = htmlBase + htmlDyn;
             });
         }
+
         // --- VÉRIFICATEUR PAR QR CODE ---
         function verifierEtudiantParUrl() {
             const hash = window.location.hash;
