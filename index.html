@@ -1886,10 +1886,11 @@
                         <div style="background: #eef2f7; padding: 14px; border-radius: 6px; border: 1px dashed #004080;">
                           <h5 style="margin: 0 0 8px 0; color: #004080; font-size: 14px;">✍️ Mes Devoirs Soumis & Nouveau Devoir :</h5>
                           <div style="margin-bottom:10px;">${devoirsHtml}</div>
-                          
-                          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; background:#fff; padding:10px; border-radius:6px; border:1px solid #d0d7de;">
+                           <input type="text" id="titreDevoir_${key}" placeholder="Titre ou numéro du devoir (ex: Devoir 1, Travail pratique 2...)" style="padding: 7px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 12.5px;">
+                        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; background:#fff; padding:10px; border-radius:6px; border:1px solid #d0d7de;">
                            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                               <input type="file" id="inputDevoir_${key}" style="font-size: 12px; flex: 1;">
+                              <input type="text" id="lienDevoir_${key}" placeholder="Ou lien vidéo longue (YouTube / Google Drive)..." style="padding: 7px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 12.5px;"> 
                               <button onclick="soumettreDevoir('${key}')" class="btn-sm" style="background: #28a745; padding: 7px 14px;">📤 Soumettre ce devoir</button>
                             </div>
                           </div>
@@ -1900,6 +1901,22 @@
                 });
             });
         }
+        function detecterCategorieDevoir(fichier) {
+            const typeMime = (fichier.type || "").toLowerCase();
+            const nomLower = (fichier.name || "").toLowerCase();
+
+            if (typeMime === "application/pdf" || nomLower.endsWith(".pdf")) {
+                return "PDF";
+            }
+            if (typeMime.startsWith("image/") || /\.(jpg|jpeg|png|gif|webp|bmp)$/.test(nomLower)) {
+                return "Image";
+            }
+            if (typeMime.startsWith("video/") || /\.(mp4|mov|webm|avi|mkv|3gp)$/.test(nomLower)) {
+                return "Vidéo";
+            }
+            return null;
+        }
+
         function soumettreDevoir(firebaseKey) {
             if (!etudiantConnecte) {
                 alert("Session expirée, veuillez vous reconnecter.");
@@ -1907,15 +1924,52 @@
             }
             const fileInput = document.getElementById(`inputDevoir_${firebaseKey}`);
             const titreInput = document.getElementById(`titreDevoir_${firebaseKey}`);
-            if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
-                alert("Veuillez sélectionner un fichier de devoir.");
+            const lienInput = document.getElementById(`lienDevoir_${firebaseKey}`);
+
+            const titreDevoir = titreInput ? titreInput.value.trim() : "";
+            const lienVideo = lienInput ? lienInput.value.trim() : "";
+            const aFichier = fileInput && fileInput.files && fileInput.files.length > 0;
+
+            if (!aFichier && !lienVideo) {
+                alert("Veuillez sélectionner un fichier (PDF/image) ou coller un lien vidéo.");
                 return;
             }
-            const fichier = fileInput.files[0];
-            const titreDevoir = titreInput ? titreInput.value.trim() : "";
+
             dossiersCoursOuverts[firebaseKey] = true;
             const devoirRef = db.ref(`hepp_dossiers_cours/${firebaseKey}/devoirs`).push();
             const devoirKey = devoirRef.key;
+
+            if (lienVideo) {
+                if (!/^https?:\/\//i.test(lienVideo)) {
+                    alert("Veuillez entrer un lien valide commençant par http:// ou https://");
+                    return;
+                }
+                devoirRef.set({
+                    etudiantCode: etudiantConnecte.code,
+                    etudiantNom: etudiantConnecte.nom,
+                    etudiantFiliere: etudiantConnecte.filiere || "",
+                    titreDevoir: titreDevoir,
+                    nomFichier: "Lien vidéo externe",
+                    typeFichier: "Lien Vidéo",
+                    lienExterne: lienVideo,
+                    date: new Date().toLocaleString('fr-FR')
+                }, () => {
+                    if (titreInput) titreInput.value = "";
+                    if (lienInput) lienInput.value = "";
+                    if (fileInput) fileInput.value = "";
+                    alert("Lien de vidéo soumis avec succès !");
+                    chargerCoursEtudiant();
+                });
+                return;
+            }
+
+            const fichier = fileInput.files[0];
+            const categorieFichier = detecterCategorieDevoir(fichier);
+            if (!categorieFichier || categorieFichier === "Vidéo") {
+                alert("Pour les vidéos (surtout si elles sont longues), merci d'envoyer un lien YouTube ou Google Drive. Ici, seuls les fichiers PDF et images sont acceptés.");
+                return;
+            }
+
             const fileId = `devoir_${firebaseKey}_${devoirKey}`;
             const payloadDevoir = {
                 etudiantCode: etudiantConnecte.code,
@@ -1923,34 +1977,25 @@
                 etudiantFiliere: etudiantConnecte.filiere || "",
                 titreDevoir: titreDevoir,
                 nomFichier: fichier.name,
+                typeFichier: categorieFichier,
                 fileId: fileId,
                 date: new Date().toLocaleString('fr-FR')
             };
+
             const reader = new FileReader();
             reader.onload = function(e) {
-                const fileBase64 = e.target.result;
-                db.ref(`hepp_fichiers_contenus/${fileId}`).set(fileBase64, (err) => {
+                db.ref(`hepp_fichiers_contenus/${fileId}`).set(e.target.result, (err) => {
                     if (err) {
-                        delete payloadDevoir.fileId;
+                        devoirRef.remove();
+                        alert("Fichier trop volumineux pour être enregistré dans la base.");
+                        return;
                     }
                     devoirRef.set(payloadDevoir, () => {
                         if (titreInput) titreInput.value = "";
-                        fileInput.value = "";
-                        alert(err
-                            ? "Devoir enregistré (fichier trop lourd pour le stockage direct, nom conservé)."
-                            : "Devoir et fichier soumis avec succès dans le Cloud !"
-                        );
+                        if (fileInput) fileInput.value = "";
+                        alert("Devoir (" + categorieFichier + ") soumis avec succès !");
                         chargerCoursEtudiant();
                     });
-                });
-            };
-            reader.onerror = function() {
-                delete payloadDevoir.fileId;
-                devoirRef.set(payloadDevoir, () => {
-                    if (titreInput) titreInput.value = "";
-                    fileInput.value = "";
-                    alert("Devoir soumis avec succès dans le Cloud !");
-                    chargerCoursEtudiant();
                 });
             };
             reader.readAsDataURL(fichier);
@@ -2143,7 +2188,7 @@
                             ${item.titreDevoir ? `<strong>${item.titreDevoir}</strong><br>` : ''}
                             📄 ${item.nomFichier || ''}<br>
                             <small style="color:#666;">${item.date || ''}</small><br>
-                            <button onclick="telechargerFichierAlaDemande(decodeURIComponent('${nomFichierSafe}'), decodeURIComponent('${fileIdSafe}'), '')" style="margin-top:6px; padding: 4px 9px; background: #004080; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;">📥 Télécharger</button>
+                           ${item.lienExterne ? `<a href="${item.lienExterne}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:6px; padding: 4px 9px; background: #e67e22; color: white; text-decoration:none; border-radius: 4px; font-size: 11px; font-weight: bold;">▶️ Ouvrir la vidéo</a>` : `<button onclick="telechargerFichierAlaDemande(decodeURIComponent('${nomFichierSafe}'), decodeURIComponent('${fileIdSafe}'), '')" style="margin-top:6px; padding: 4px 9px; background: #004080; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold;">📥 Télécharger</button>`}
                         </td>
                         <td style="padding: 8px; border: 1px solid #ddd;">
                             <input type="text" id="${inputId}" value="${item.note || ''}" placeholder="Ex: 18/20 - Très bon travail" style="width: 100%; padding: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 12px;">
