@@ -97,18 +97,21 @@
             display: none;
             position: absolute;
             right: 0;
-            top: 45px;
+            top: calc(100% + 6px);
             background-color: white;
-            min-width: 240px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            min-width: 250px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
             border-radius: 8px;
             overflow: hidden;
             z-index: 1000;
             border: 1px solid #e1e4e8;
         }
+        .dropdown-content.open {
+            display: block;
+        }
         .dropdown-content a {
             color: var(--primary);
-            padding: 12px 18px;
+            padding: 13px 18px;
             text-decoration: none;
             display: block;
             font-size: 13.5px;
@@ -116,6 +119,7 @@
             transition: 0.2s;
             cursor: pointer;
             border-bottom: 1px solid #f1f1f1;
+            user-select: none;
         }
         .dropdown-content a:last-child {
             border-bottom: none;
@@ -124,9 +128,6 @@
             background-color: var(--light);
             color: #d39e00;
             padding-left: 22px;
-        }
-        .menu-container:hover .dropdown-content {
-            display: block;
         }
         .hero {
             background: linear-gradient(rgba(27, 54, 93, 0.9), rgba(27, 54, 93, 0.9)), url('banniere.jpeg');
@@ -368,11 +369,11 @@
             </div>
         </div>
         <!-- Bouton Menu Moderne en haut à droite -->
-        <div class="menu-container">
-            <button class="menu-btn">
+        <div class="menu-container" id="menuPrincipalContainer">
+            <button type="button" class="menu-btn" id="menuPrincipalBtn" onclick="basculerMenuPrincipal(event)">
                 <span>☰ Menu Principal</span> ▾
             </button>
-            <div class="dropdown-content">
+            <div class="dropdown-content" id="menuPrincipalDropdown">
                 <a onclick="basculerSection('accueil')">🏠 Accueil</a>
                 <a onclick="basculerSection('apropos')">📚 À Propos & Programmes</a>
                 <a onclick="basculerSection('inscription')">📝 Fiche d'Inscription</a>
@@ -1255,13 +1256,32 @@
         }
 
         // --- GESTION DE LA NAVIGATION ---
+        function basculerMenuPrincipal(event) {
+            if (event) event.stopPropagation();
+            const dropdown = document.getElementById('menuPrincipalDropdown');
+            if (dropdown) {
+                dropdown.classList.toggle('open');
+            }
+        }
+
+        function fermerMenuPrincipal() {
+            const dropdown = document.getElementById('menuPrincipalDropdown');
+            if (dropdown) {
+                dropdown.classList.remove('open');
+            }
+        }
+
+        // Fermer le menu si l'utilisateur clique n'importe où ailleurs sur la page
+        document.addEventListener('click', function(event) {
+            const container = document.getElementById('menuPrincipalContainer');
+            if (container && !container.contains(event.target)) {
+                fermerMenuPrincipal();
+            }
+        });
+
         function basculerSection(nomSection) {
             try {
-                const dropdown = document.querySelector('.dropdown-content');
-                if (dropdown) {
-                    dropdown.style.display = 'none';
-                    setTimeout(() => { dropdown.style.display = ''; }, 150);
-                }
+                fermerMenuPrincipal();
                 document.querySelectorAll('.site-section').forEach(sec => {
                     sec.style.setProperty('display', 'none', 'important');
                     sec.classList.remove('active-section');
@@ -1281,6 +1301,7 @@
                 console.error("Erreur navigation :", err);
             }
         }
+        
 
         // --- 1. TÉLÉCHARGEMENT DU BADGE EN FORMAT JPEG (3x2 HD) ---
         function telechargerBadgeJPEG() {
@@ -1867,8 +1888,7 @@
                           <div style="margin-bottom:10px;">${devoirsHtml}</div>
                           
                           <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; background:#fff; padding:10px; border-radius:6px; border:1px solid #d0d7de;">
-                            <input type="text" id="titreDevoir_${key}" placeholder="Titre ou numéro du devoir (ex: Devoir 1, Travail pratique 2...)" style="padding: 7px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 12.5px;">
-                            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                           <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                               <input type="file" id="inputDevoir_${key}" style="font-size: 12px; flex: 1;">
                               <button onclick="soumettreDevoir('${key}')" class="btn-sm" style="background: #28a745; padding: 7px 14px;">📤 Soumettre ce devoir</button>
                             </div>
