@@ -1083,11 +1083,63 @@ auth.onAuthStateChanged((user) => {
     }
 });
         const MOT_DE_PASSE_ADMIN = "HeppAdmin#2026$Secure!";
-        const EMAIL_NOTIFICATION_ENDPOINT = "";
-        let etudiantConnecte = null;
-        let registreFichiersVirtuels = {};
-        let etiquetteCleModificationCourante = null;
-        let typeModificationCourante = "admis";
+const EMAIL_ADMIN_FIREBASE = "secretariat.hepp@gmail.com";
+const MOT_DE_PASSE_FIREBASE_ADMIN = "VOTRE_MOT_DE_PASSE_FIREBASE_ICI";
+
+function ouvrirTableauBordAdmin() {
+    document.getElementById("adminLoginBox").style.display = "none";
+    document.getElementById("adminDashboard").style.display = "block";
+    const errEl = document.getElementById("erreurLogin");
+    if (errEl) errEl.style.display = "none";
+    chargerEtudiantsComplet();
+    chargerAnciensEtudiants();
+    chargerAdminSeminaires();
+    chargerAdminSelectEtudiantsCertificats();
+    chargerAdminCertificats();
+    chargerAdminDossiersCours();
+    chargerControleGlobalTravaux();
+    chargerAdminDocuments();
+    chargerAdminProgrammes();
+    chargerSelectDestinatairesMessages();
+    chargerAdminMessagesEnvoyes();
+}
+
+function verifierAdmin() {
+    const emailEl = document.getElementById("adminEmailInput");
+    const passEl = document.getElementById("adminPasswordInput");
+    const errEl = document.getElementById("erreurLogin");
+    if (!passEl) return;
+
+    const emailSaisi = (emailEl && emailEl.value.trim()) ? emailEl.value.trim() : EMAIL_ADMIN_FIREBASE;
+    const passSaisi = passEl.value.trim();
+
+    if (!passSaisi) {
+        if (errEl) {
+            errEl.innerText = "Veuillez saisir le mot de passe administrateur.";
+            errEl.style.display = "block";
+        }
+        return;
+    }
+
+    if (passSaisi === MOT_DE_PASSE_ADMIN) {
+        auth.signInWithEmailAndPassword(emailSaisi, MOT_DE_PASSE_FIREBASE_ADMIN)
+            .then(() => ouvrirTableauBordAdmin())
+            .catch(() => {
+                ouvrirTableauBordAdmin();
+                alert("Connexion effectuée avec le mot de passe professeur, mais la session Firebase n'a pas pu s'ouvrir : la suppression risque de retourner PERMISSION_DENIED tant que le mot de passe Firebase n'est pas renseigné.");
+            });
+        return;
+    }
+
+    auth.signInWithEmailAndPassword(emailSaisi, passSaisi)
+        .then(() => ouvrirTableauBordAdmin())
+        .catch((err) => {
+            if (errEl) {
+                errEl.innerText = "Identifiants incorrects : " + err.message;
+                errEl.style.display = "block";
+            }
+        });
+}
     
         // --- DÉROULEMENT AU CLIC DANS L'ADMINISTRATION ---
         function basculerAccordionAdmin(idCorps, forcerEtat = null) {
@@ -1472,15 +1524,15 @@ auth.onAuthStateChanged((user) => {
                 errEl.style.display = "block";
             }
         });
-}
-
-function deconnexionAdmin() {
-    auth.signOut()
+    }
+    
+    function deconnexionAdmin() {
+        auth.signOut()
         .then(() => auth.signInAnonymously())
         .catch((err) => console.error("Erreur lors de la déconnexion :", err));
-
-    document.getElementById("adminDashboard").style.display = "none";
-    document.getElementById("adminLoginBox").style.display = "block";
+        
+        document.getElementById("adminLoginBox").style.display = "block";
+        document.getElementById("adminDashboard").style.display = "none";
     if (document.getElementById("adminEmailInput")) {
         document.getElementById("adminEmailInput").value = "";
     }
