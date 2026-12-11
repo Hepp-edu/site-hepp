@@ -1082,26 +1082,54 @@ auth.onAuthStateChanged((user) => {
         });
     }
 });
-        const MOT_DE_PASSE_ADMIN = "HeppAdmin#2026$Secure!";
+        
 const EMAIL_ADMIN_FIREBASE = "secretariat.hepp@gmail.com";
 const MOT_DE_PASSE_FIREBASE_ADMIN = "VOTRE_MOT_DE_PASSE_FIREBASE_ICI";
 
-function ouvrirTableauBordAdmin() {
+const MOT_DE_PASSE_PROFESSEUR = "HeppAdmin#2026$Secure!";
+let roleConnecte = null; // "admin" ou "professeur"
+
+function ouvrirTableauBordAdmin(role) {
+    roleConnecte = role;
     document.getElementById("adminLoginBox").style.display = "none";
     document.getElementById("adminDashboard").style.display = "block";
     const errEl = document.getElementById("erreurLogin");
     if (errEl) errEl.style.display = "none";
+
+    // Chargement des sections communes (suivi étudiants, cours, devoirs & notes)
     chargerEtudiantsComplet();
-    chargerAnciensEtudiants();
-    chargerAdminSeminaires();
-    chargerAdminSelectEtudiantsCertificats();
-    chargerAdminCertificats();
     chargerAdminDossiersCours();
     chargerControleGlobalTravaux();
-    chargerAdminDocuments();
-    chargerAdminProgrammes();
-    chargerSelectDestinatairesMessages();
-    chargerAdminMessagesEnvoyes();
+
+    const estAdmin = (role === "admin");
+
+    // Sections réservées à l'administration complète
+    const idsSectionsAdminSeules = [
+        "chargerAnciensEtudiants",
+        "chargerAdminSeminaires",
+        "chargerAdminSelectEtudiantsCertificats",
+        "chargerAdminCertificats",
+        "chargerAdminDocuments",
+        "chargerAdminProgrammes",
+        "chargerSelectDestinatairesMessages",
+        "chargerAdminMessagesEnvoyes"
+    ];
+
+    if (estAdmin) {
+        chargerAnciensEtudiants();
+        chargerAdminSeminaires();
+        chargerAdminSelectEtudiantsCertificats();
+        chargerAdminCertificats();
+        chargerAdminDocuments();
+        chargerAdminProgrammes();
+        chargerSelectDestinatairesMessages();
+        chargerAdminMessagesEnvoyes();
+    }
+
+    // Masque visuellement les boutons de suppression pour le rôle professeur
+    document.querySelectorAll("#adminDashboard .btn-supprimer, #adminDashboard [data-role='admin-only']").forEach((el) => {
+        el.style.display = estAdmin ? "" : "none";
+    });
 }
 
 function verifierAdmin() {
@@ -1110,32 +1138,47 @@ function verifierAdmin() {
     const errEl = document.getElementById("erreurLogin");
     if (!passEl) return;
 
-    const emailSaisi = (emailEl && emailEl.value.trim()) ? emailEl.value.trim() : EMAIL_ADMIN_FIREBASE;
+    const emailSaisi = (emailEl && emailEl.value.trim()) ? emailEl.value.trim() : "";
     const passSaisi = passEl.value.trim();
 
     if (!passSaisi) {
         if (errEl) {
-            errEl.innerText = "Veuillez saisir le mot de passe administrateur.";
+            errEl.innerText = "Veuillez saisir l'e-mail et le mot de passe (ou le mot de passe professeur).";
             errEl.style.display = "block";
         }
         return;
     }
 
-    if (passSaisi === MOT_DE_PASSE_ADMIN) {
-        auth.signInWithEmailAndPassword(emailSaisi, MOT_DE_PASSE_FIREBASE_ADMIN)
-            .then(() => ouvrirTableauBordAdmin())
-            .catch(() => {
-                ouvrirTableauBordAdmin();
-                alert("Connexion effectuée avec le mot de passe professeur, mais la session Firebase n'a pas pu s'ouvrir : la suppression risque de retourner PERMISSION_DENIED tant que le mot de passe Firebase n'est pas renseigné.");
-            });
+    // 1. Connexion Professeur : uniquement avec le mot de passe professeur (sans e-mail Firebase)
+    if (passSaisi === MOT_DE_PASSE_PROFESSEUR && !emailSaisi) {
+        ouvrirTableauBordAdmin("professeur");
+        return;
+    }
+
+    // 2. Connexion Administratrice : e-mail + mot de passe enregistrés sur Firebase
+    if (!emailSaisi) {
+        if (errEl) {
+            errEl.innerText = "Veuillez saisir votre e-mail administrateur Firebase.";
+            errEl.style.display = "block";
+        }
+        return;
+    }
+
+    if (typeof auth === "undefined") {
+        if (errEl) {
+            errEl.innerText = "Authentification Firebase indisponible.";
+            errEl.style.display = "block";
+        }
         return;
     }
 
     auth.signInWithEmailAndPassword(emailSaisi, passSaisi)
-        .then(() => ouvrirTableauBordAdmin())
+        .then(() => ouvrirTableauBordAdmin("admin"))
         .catch((err) => {
             if (errEl) {
-                errEl.innerText = "Identifiants incorrects : " + err.message;
+                errEl.innerText = err.code === "auth/network-request-failed"
+                    ? "Problème réseau vers Firebase. Vérifiez votre connexion internet."
+                    : "Identifiants administrateur incorrects : " + err.message;
                 errEl.style.display = "block";
             }
         });
@@ -2034,6 +2077,10 @@ function verifierAdmin() {
             reader.readAsDataURL(fichier);
         }
         function supprimerDevoirEtudiant(coursKey, devoirKey, fileId) {
+           if (roleConnecte !== "admin") {
+    alert("Action réservée à l'administratrice (connexion avec e-mail et mot de passe Firebase).");
+    return;
+}
             if (!confirm("Voulez-vous vraiment supprimer ce devoir déposé par l'étudiant ?")) {
                 return;
             }
